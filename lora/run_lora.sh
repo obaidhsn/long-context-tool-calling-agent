@@ -12,6 +12,18 @@
 #   bash lora/run_lora.sh score      optional: the LoRA Q4_K_M on the 18 test tasks, 3 seeds, same setup
 #                                    as the 0.829 base runs
 #
+# Task 6 with pruning (PRUNE_N=4 before every step): `prune` removes the PRUNE_N least important decoder
+#   layers (lora/prune_layers.py, block influence on calib_traces.txt) and builds the pruned model alone as
+#   Q4_K_M + its own traces imatrix (the "pruning without repair" ablation, and the file for the Pi speed
+#   check). `prune_score` scores that file on the test split. `train` and `quantize` then repair the
+#   pruned model with LoRA. Traces still come from the full 4B, so the full model teaches the pruned one.
+#     PRUNE_N=4 bash lora/run_lora.sh setup|traces|data   (as above; same traces and data as the full model)
+#     PRUNE_N=4 bash lora/run_lora.sh prune          ~20 min: prune + GGUF + imatrix + Q4_K_M
+#     PRUNE_N=4 bash lora/run_lora.sh prune_score    ~1 h: pruned, no repair, 18 test tasks x 3 seeds
+#     PRUNE_N=4 bash lora/run_lora.sh train          LoRA repair on the pruned model
+#     PRUNE_N=4 bash lora/run_lora.sh quantize       merged -> imatrix -> Q4_K_M
+#     PRUNE_N=4 bash lora/run_lora.sh score          pruned + repaired, 18 test tasks x 3 seeds
+#
 # POOL=1 (before every step): more training tasks. `traces` also runs the 44 other BFCL long-context
 #   tasks that use TradingBot or MessageAPI (POOL_ALL=1: all 167 non-split tasks; never a test task),
 #   `data` trains on those plus our dev tasks, keeping 1 version of turns the model always passes
@@ -32,7 +44,9 @@ POOL=${POOL:-0}
 POOL_ALL=${POOL_ALL:-0}
 POOL_SEEDS=${POOL_SEEDS:-$SEEDS}
 EASY_MAX=${EASY_MAX:-1}
-if [[ $POOL == 1 ]]; then NAME=${NAME:-lora-r16-pool}; else NAME=${NAME:-lora-r16}; fi
+PRUNE_N=${PRUNE_N:-0}                          # Task 6: decoder layers to remove before the LoRA repair
+if [[ $PRUNE_N -gt 0 ]]; then NAME=${NAME:-lora-r16-prune$PRUNE_N}
+elif [[ $POOL == 1 ]]; then NAME=${NAME:-lora-r16-pool}; else NAME=${NAME:-lora-r16}; fi
 TRAIN_ARGS=${TRAIN_ARGS:---rank 16 --alpha 32 --lr 1e-4 --epochs 2 --grad-accum 8}
 MAX_LEN=${MAX_LEN:-8192}                       # with the filter, 4B contexts stay under ~7.1k tokens
 LLAMA_REPO=${LLAMA_REPO:-https://github.com/ggml-org/llama.cpp}
@@ -57,6 +71,10 @@ DATA=${DATA_DIR:-$DATA}                         # DATA_DIR: train on another dat
 RUN=$OUT_DIR/runs/$PREFIX-$NAME
 OUT_MODELS=$OUT_DIR/models
 LORA_Q=$OUT_MODELS/$PREFIX-$NAME-q4_k_m.gguf   # the file for the Pi
+PRUNED=$MODELS/Qwen3-4B-prune$PRUNE_N          # pruned HF model (scratch)
+PRUNED_Q=$OUT_MODELS/$PREFIX-prune$PRUNE_N-q4_k_m.gguf   # pruned, no repair (ablation + Pi speed check)
+TRAIN_BASE=$BASE                               # the model LoRA trains on and merges into
+[[ $PRUNE_N -gt 0 ]] && TRAIN_BASE=$PRUNED
 SCORE_OUT=$OUT_DIR/results/lora_eval
 SPLIT=splits/tasks_TradingBot_MessageAPI.json
 NGPU=${NGPU:-$(nvidia-smi -L 2>/dev/null | grep -c '^GPU' || true)}
@@ -208,20 +226,20 @@ step_data() {
 
 step_train() {
   need "$DATA/train.jsonl" data
-  need "$BASE/config.json" setup
-  log "dry run (renders and tokenizes every example)"
-  (cd "$REPO" && python3 -m lora.train_lora --model "$BASE" --data "$DATA" --out "$RUN" --max-len "$MAX_LEN" \
+  need "$TRAIN_BASE/config.json" "$([[ $PRUNE_N -gt 0 ]] && echo prune || echo setup)"
+  log "dry run (renders and tokenizes every example); base model $TRAIN_BASE"
+  (cd "$REPO" && python3 -m lora.train_lora --model "$TRAIN_BASE" --data "$DATA" --out "$RUN" --max-len "$MAX_LEN" \
      $TRAIN_ARGS --dry-run 2>&1 | tail -25)
   log "training -> $RUN (GPU 0)"
   (cd "$REPO" && CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
-     python3 -m lora.train_lora --model "$BASE" --data "$DATA" --out "$RUN" --max-len "$MAX_LEN" $TRAIN_ARGS)
+     python3 -m lora.train_lora --model "$TRAIN_BASE" --data "$DATA" --out "$RUN" --max-len "$MAX_LEN" $TRAIN_ARGS)
 }
 
 step_quantize() {
   local adapter=$RUN/adapter_best
   [[ -d "$adapter" ]] || adapter=$RUN/adapter
   need "$adapter" train
-  need "$BASE/config.json" setup
+  need "$TRAIN_BASE/config.json" setup
   mkdir -p "$OUT_MODELS"
   # three 8 GB copies exist at once (merged HF, BF16 master, F16 for the imatrix); the base F16 is not
   # needed here and `setup` rebuilds it if traces or data are run again
@@ -235,7 +253,7 @@ step_quantize() {
   local scratch=$MODELS
   log "merge, BF16 master, traces imatrix recomputed on the merged model, whole model to Q4_K_M"
   echo "  scratch: $scratch ($(free_gb "$scratch") GB free); outputs: $OUT_MODELS ($(free_gb "$OUT_MODELS") GB free)"
-  (cd "$REPO" && CUDA_VISIBLE_DEVICES=0 ADAPTER="$adapter" NAME="$NAME" BASE="$BASE" PREFIX="$PREFIX" \
+  (cd "$REPO" && CUDA_VISIBLE_DEVICES=0 ADAPTER="$adapter" NAME="$NAME" BASE="$TRAIN_BASE" PREFIX="$PREFIX" \
      MASTER_TYPE=bf16 QUANTS=Q4_K_M IMATRIX_CALIB="$CALIB" MASTER_DIR="$scratch" \
      MERGED_DIR="$scratch/$PREFIX-$NAME-hf" MODELS="$OUT_MODELS" QUANTIZE="$BIN/llama-quantize" \
      IMATRIX_TOOL="$BIN/llama-imatrix" EXPECTED_COMMIT="${LLAMA_COMMIT:0:9}" CLEANUP=1 KEEP_F16="${KEEP_F16:-0}" \
@@ -243,6 +261,55 @@ step_quantize() {
   log "for the Pi: $LORA_Q"
   [[ ${KEEP_F16:-0} == 1 ]] && log "merged F16 kept for probing: $MODELS/$PREFIX-$NAME-f16.gguf"
   return 0
+}
+
+step_prune() {
+  [[ $PRUNE_N -gt 0 ]] || { echo "set PRUNE_N (e.g. PRUNE_N=4)" >&2; exit 1; }
+  need "$BASE/config.json" setup
+  need "$BIN/llama-imatrix" setup
+  mkdir -p "$OUT_MODELS"
+  if [[ ! -f "$PRUNED/config.json" ]]; then
+    log "scoring the layers on $CALIB and removing $PRUNE_N -> $PRUNED"
+    (cd "$REPO" && CUDA_VISIBLE_DEVICES=0 python3 -m lora.prune_layers --model "$BASE" --out "$PRUNED" \
+       --n "$PRUNE_N" --calib "$CALIB")
+  fi
+  cp "$PRUNED/prune_info.json" "$OUT_DIR/prune${PRUNE_N}_info.json"
+  python3 -c "import json,sys; i=json.load(open(sys.argv[1])); print('  dropped', i['dropped'], '| layers', i['layers_before'], '->', i['layers_after'], '| held-out perplexity', round(i['ppl_before'],3), '->', round(i['ppl_after'],3))" "$PRUNED/prune_info.json"
+  if [[ ! -f "$PRUNED_Q" ]]; then
+    local bf16=$MODELS/$PREFIX-prune$PRUNE_N-bf16.gguf f16=$MODELS/$PREFIX-prune$PRUNE_N-f16.gguf
+    local imat=$OUT_MODELS/$PREFIX-prune$PRUNE_N-imatrix.gguf
+    log "GGUF: the pruned model must convert and load in llama.cpp (spec, Task 6)"
+    python3 "$LLAMA_DIR/convert_hf_to_gguf.py" "$PRUNED" --outtype bf16 --outfile "$bf16" > "$WORK/convert_prune.log" 2>&1 \
+      || { tail -10 "$WORK/convert_prune.log"; exit 1; }
+    python3 "$LLAMA_DIR/convert_hf_to_gguf.py" "$PRUNED" --outtype f16 --outfile "$f16" >> "$WORK/convert_prune.log" 2>&1 \
+      || { tail -10 "$WORK/convert_prune.log"; exit 1; }
+    log "traces imatrix recomputed on the pruned model (same settings as quant/: 400 x 512)"
+    "$BIN/llama-imatrix" -m "$f16" -f "$CALIB" -o "$imat" -ngl 99 -c 512 -b 512 --chunks 400 \
+      --parse-special --no-ppl 2>&1 | tail -3
+    log "Q4_K_M -> $PRUNED_Q"
+    "$BIN/llama-quantize" --imatrix "$imat" "$bf16" "$PRUNED_Q" Q4_K_M 2>&1 | tail -2
+    rm -f "$f16"
+    (cd "$OUT_MODELS" && sha256sum "$(basename "$PRUNED_Q")" > "$PREFIX-prune$PRUNE_N-sha256.txt")
+  fi
+  log "load check: llama-server starts on the pruned Q4_K_M"
+  start_server "$PRUNED_Q" 8093
+  curl -sf http://127.0.0.1:8093/props | python3 -c "import json,sys; p=json.load(sys.stdin); print('  loaded:', p.get('model_path'), '| n_ctx', p.get('default_generation_settings',{}).get('n_ctx'))"
+  kill $SERVER_PID
+  ls -l "$PRUNED_Q"
+  log "for the Pi speed check: $PRUNED_Q  (scp it to the Pi's ~/models/)"
+}
+
+lane_prune_score() {
+  cd "$REPO" && LLAMA_SERVER="$BIN/llama-server" OUT_ROOT="$SCORE_OUT" SEEDS="$LANE_SEEDS" PORT="$LANE_PORT" \
+    WHICH=test MODEL="$PRUNED_Q" NAME="gpu_${PREFIX}_q4_k_m_traces_prune${PRUNE_N}_filt" bash lora/eval.sh
+}
+
+step_prune_score() {
+  need "$PRUNED_Q" prune
+  need "$BIN/llama-server" setup
+  log "pruned (no repair) Q4_K_M on the test split, seeds $SCORE_SEEDS (filter + prompt caching, -fa off)"
+  run_lanes "$SCORE_SEEDS" lane_prune_score
+  (cd "$REPO" && python3 -m lora.compare "$SCORE_OUT"/gpu_${PREFIX}_q4_k_m_traces_prune${PRUNE_N}_filt_test_seed*)
 }
 
 lane_score() {
@@ -267,5 +334,7 @@ case "${1:-}" in
   train)    step_train ;;
   quantize) step_quantize ;;
   score)    step_score ;;
-  *) sed -n '2,19p' "$0"; exit 1 ;;
+  prune)    step_prune ;;
+  prune_score) step_prune_score ;;
+  *) sed -n '2,32p' "$0"; exit 1 ;;
 esac

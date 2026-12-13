@@ -159,6 +159,42 @@ POOL=1 bash lora/run_lora.sh score
 Outputs are named `lora-r16-pool`, so the first run's files are kept. `POOL_SEEDS` sets the seeds for the
 extra tasks (default: `SEEDS`).
 
+## Task 6: depth pruning + LoRA repair (Qwen3-4B)
+
+The spec's Task 6 asks for at least one further compression step; structured pruning with a light recovery
+fine-tune is one of its three options. Here: remove the `PRUNE_N` least important of Qwen3-4B's 36 decoder
+layers, then repair the shallower model with the LoRA pipeline above. The traces come from the full 4B, so
+the full model teaches the pruned one. Removing whole layers keeps a standard Qwen3 graph, so the model
+converts to GGUF and runs in llama.cpp unchanged (`prune` checks both).
+
+How layers are ranked (`lora/prune_layers.py`): block influence from ShortGPT, BI = mean over tokens of
+1 - cos(layer input, layer output), on 64 chunks of 512 tokens of `quant/artifacts/calib_traces.txt`
+(dev tasks only). Lowest BI goes first; the first and last layers are never removed. `prune_info.json`
+keeps every layer's score and the held-out perplexity before and after.
+
+```bash
+export PRUNE_N=4                    # 4 of 36 layers, about 11% fewer weights
+bash lora/run_lora.sh setup         # every session
+bash lora/run_lora.sh traces        # full 4B F16 on the dev tasks (skip if already done)
+bash lora/run_lora.sh data
+bash lora/run_lora.sh prune         # ~20 min: prune, GGUF, imatrix, Q4_K_M, load check
+bash lora/run_lora.sh prune_score   # ~1 h: pruned WITHOUT repair, 18 test tasks x 3 seeds (ablation)
+bash lora/run_lora.sh train         # LoRA repair on the pruned model
+bash lora/run_lora.sh quantize      # merged -> imatrix -> Q4_K_M
+bash lora/run_lora.sh score         # pruned + repaired, 18 test tasks x 3 seeds
+```
+
+Files: `$OUT_DIR/models/qwen3-4b-prune4-q4_k_m.gguf` (pruned only) and
+`$OUT_DIR/models/qwen3-4b-lora-r16-prune4-q4_k_m.gguf` (pruned + repaired); copy either to the Pi's
+`~/models/` for the speed check. Compare both with the base 4B Q4_K_M + traces imatrix:
+0.829 +- 0.013 official per-turn, 30/54 sessions (`results/gpu_4b_q4_k_m_traces_fa0_cache_think_18_tasks_filt_seed*`).
+Push `$OUT_DIR/results/lora_eval/` and `$OUT_DIR/prune4_info.json` for the report.
+
+Checked here (CPU, tiny random Qwen3, `tests/test_prune_layers.py`): the lowest-score layers are removed
+and the ends kept, the rest are renumbered so the KV cache still lines up (greedy output with and without
+the cache is identical), and the pruned model saves and reloads. Not checked here: the GGUF conversion and
+the real 4B scores, which `prune` does on the GPU before any training.
+
 ## Starting settings and how to change them
 
 - `--rank 16 --alpha 32 --lr 1e-4 --epochs 2 --grad-accum 8`, all 7 projection layers. With
