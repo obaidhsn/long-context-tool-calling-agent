@@ -1,0 +1,62 @@
+{
+  "runs": [
+    "/kaggle/working/lora_out/results/lora_traces_qwen3-4b/seed0",
+    "/kaggle/working/lora_out/results/lora_traces_qwen3-4b/seed1",
+    "/kaggle/working/lora_out/results/lora_traces_qwen3-4b/seed2",
+    "/kaggle/working/lora_out/results/lora_traces_qwen3-4b/seed3"
+  ],
+  "models": {
+    "/kaggle/working/lora_out/results/lora_traces_qwen3-4b/seed0": "qwen3-4b-f16.gguf",
+    "/kaggle/working/lora_out/results/lora_traces_qwen3-4b/seed1": "qwen3-4b-f16.gguf",
+    "/kaggle/working/lora_out/results/lora_traces_qwen3-4b/seed2": "qwen3-4b-f16.gguf",
+    "/kaggle/working/lora_out/results/lora_traces_qwen3-4b/seed3": "qwen3-4b-f16.gguf"
+  },
+  "split": "splits/tasks_TradingBot_MessageAPI.json",
+  "val_tasks": [
+    "multi_turn_long_context_103",
+    "multi_turn_long_context_114",
+    "multi_turn_long_context_115"
+  ],
+  "max_per_turn": 4,
+  "seed": 624,
+  "max_chars": 0,
+  "stats": {
+    "requests_seen": 777,
+    "turns_seen": 356,
+    "turns_passed": 295,
+    "turns_failed": 61
+  },
+  "examples": {
+    "train": 571,
+    "val": 98
+  },
+  "approx_tokens": {
+    "train": 2828521,
+    "val": 451315
+  },
+  "longest_example_chars": 26127,
+  "examples_per_task": {
+    "a1_long_context_5": 48,
+    "multi_turn_long_context_101": 24,
+    "multi_turn_long_context_103": 32,
+    "multi_turn_long_context_105": 20,
+    "multi_turn_long_context_108": 29,
+    "multi_turn_long_context_111": 38,
+    "multi_turn_long_context_113": 15,
+    "multi_turn_long_context_114": 44,
+    "multi_turn_long_context_115": 22,
+    "multi_turn_long_context_117": 10,
+    "multi_turn_long_context_121": 26,
+    "multi_turn_long_context_122": 32,
+    "multi_turn_long_context_123": 38,
+    "multi_turn_long_context_126": 36,
+    "multi_turn_long_context_128": 29,
+    "multi_turn_long_context_130": 40,
+    "multi_turn_long_context_135": 27,
+    "multi_turn_long_context_137": 37,
+    "multi_turn_long_context_141": 45,
+    "multi_turn_long_context_142": 44,
+    "multi_turn_long_context_149": 33
+  },
+  "dev_tasks_without_examples": []
+}

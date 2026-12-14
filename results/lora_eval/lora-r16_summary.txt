@@ -1,0 +1,3 @@
+config                                         seeds  turn acc (official)  session success  turn acc (harness)  calls matched/expected
+---------------------------------------------  -----  -------------------  ---------------  ------------------  ----------------------
+gpu_qwen3-4b_q4_k_m_traces_lora-r16_filt_test  2      0.855 ± 0.037        0.583 ± 0.039    0.855 ± 0.037       0.872 ± 0.024         
