@@ -21,14 +21,15 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--bfcl-root", required=True)
 ap.add_argument("--port", type=int, default=8099)
 ap.add_argument("--mode", default="gt", choices=["gt", "noisy", "silent", "wrong"])
-ap.add_argument("--extra-tasks", help="also serve our own long tasks (data/long_tasks.jsonl)")
+ap.add_argument("--extra-tasks", nargs="*", default=[], help="also serve our own tasks (data/long_tasks.jsonl, data/demo_tasks.jsonl)")
 A = ap.parse_args()
 
 BF = env.BFCL(A.bfcl_root)
 TASKS = BF.load_tasks()
 if A.extra_tasks:
     from harness.run import load_extra_tasks
-    TASKS.update(load_extra_tasks(A.extra_tasks))
+    for f in A.extra_tasks:
+        TASKS.update(load_extra_tasks(f))
 BY_FIRST = {t.turns[0][0]["content"]: t for t in TASKS.values() if t.turns and t.turns[0]}
 
 

@@ -138,8 +138,8 @@ class Demo:
         self.out = Out(a.save)
         self.bfcl = env.BFCL(a.bfcl_root)
         tasks = self.bfcl.load_tasks()
-        if a.extra_tasks:
-            tasks.update(load_extra_tasks(a.extra_tasks))
+        for f in a.extra_tasks or []:
+            tasks.update(load_extra_tasks(f))
         if a.task not in tasks:
             raise SystemExit(f"unknown task {a.task}")
         self.task = tasks[a.task]
@@ -342,8 +342,10 @@ class Demo:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--bfcl-root", required=True)
-    ap.add_argument("--task", default="multi_turn_long_context_100", help="app state (and script, with --replay)")
-    ap.add_argument("--extra-tasks", default="data/long_tasks.jsonl", help="our own long tasks (a1_long_context_*)")
+    ap.add_argument("--task", default="a1_demo_1",
+                    help="app state (and script, with --replay); a1_demo_1 is in no split (spec: demo outside the evaluation set)")
+    ap.add_argument("--extra-tasks", nargs="*", default=["data/long_tasks.jsonl", "data/demo_tasks.jsonl"],
+                    help="our own tasks: long tasks (a1_long_context_*) and the demo task (a1_demo_1)")
     ap.add_argument("--classes", default="TradingBot,MessageAPI")
     ap.add_argument("--replay", action="store_true", help="send the task's own user turns and score each one")
     ap.add_argument("--auto", action="store_true", help="with --replay: run all turns without waiting for Enter")
@@ -364,8 +366,7 @@ def main():
     a = ap.parse_args()
     if a.auto and not a.replay:
         ap.error("--auto needs --replay")
-    if a.extra_tasks and not Path(a.extra_tasks).is_file():
-        a.extra_tasks = None
+    a.extra_tasks = [f for f in (a.extra_tasks or []) if Path(f).is_file()]
     proc = None
     if a.launch_server:
         print("starting llama-server ...", flush=True)
