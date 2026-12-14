@@ -111,13 +111,89 @@ MODEL=~/models/qwen3-4b-lora-r16-q8_0.gguf NAME=qwen3-4b_q8_0_lora-r16 WHICH=val
 - **Baseline:** 4B so far has one seed, Q8_0 on a host CPU: 0.787 official per-turn accuracy,
   3/18 sessions. Score the base model over 3 seeds in the chosen format before comparing.
 
-## On Google Colab
+## Qwen3-4B: fine-tune, then the whole model to Q4_K_M + traces imatrix (`run_lora.sh`)
 
-The Colab notebook (`colab_lora.ipynb`) is kept out of the repo: upload it to Colab (File > Upload
-notebook) and set `MODEL_SIZE` ("4B" or "1.7B"). It clones this branch, so push the scripts first. It builds llama.cpp with CUDA, rebuilds the base model on the
-Colab disk, and keeps traces, data, adapters and results on Google Drive so every step can resume
-after a disconnect. An L4 or A100 runtime is best (and needed to train 4B); on a T4 `train_lora.py` uses fp16 with loss
-scaling automatically (`--dtype auto`).
+The model to beat is base Qwen3-4B Q4_K_M + traces imatrix with the tool-output filter and prompt caching:
+0.829 +- 0.013 official per-turn accuracy and 0.556 sessions passed on the test split, 3 seeds, GPU
+(`results/gpu_4b_q4_k_m_traces_fa0_cache_think_18_tasks_filt_seed*`, branch `feature/harness-bfcl-scoring`).
+`lora/run_lora.sh` trains a LoRA on Qwen3-4B and produces the same format, so the two compare directly:
+
+```bash
+bash lora/run_lora.sh setup      # every session: BFCL, llama.cpp efbf6e80a (CUDA), Qwen3-4B (HF + F16 GGUF), self-tests
+bash lora/run_lora.sh traces     # dev split, F16 model, filter + prompt caching, seeds 0-3 (resumable)
+bash lora/run_lora.sh data       # training set (dev tasks only, leak and model checks), template check
+bash lora/run_lora.sh train      # dry run, then LoRA training (rank 16, BF16 weights frozen)
+bash lora/run_lora.sh quantize   # merge -> BF16 master -> traces imatrix recomputed on the merged model
+                                 # (quant/ settings: calib_traces.txt, 400 x 512) -> whole model Q4_K_M
+bash lora/run_lora.sh score      # optional: the LoRA model on the 18 test tasks, 3 seeds, same setup as the base
+```
+
+The file for the Pi is `$OUT_DIR/models/qwen3-4b-lora-r16-q4_k_m.gguf`. Q4_K_M keeps parts of `attn_v` and
+`ffn_down` at 6-bit by design, as in the base model's file; no other mixed-precision recipe is applied.
+
+Settings are environment variables: `OUT_DIR` (outputs to keep, default `outputs/lora`), `WORK` (scratch,
+default `outputs/lora_work`, about 45 GB), `SEEDS`, `SCORE_SEEDS`, `NAME`, `TRAIN_ARGS`, `MAX_LEN` (default
+8192: with the filter, 4B contexts stayed under about 7.1k tokens). Finished seeds and files are skipped, so
+after an interruption run `setup` again and continue with the step you were on. llama-server runs with
+`-fa off` and `--cache-ram 2048` (its default 8 GiB host-RAM prompt cache per server ran servers out of
+memory in quant/). With 2 or more GPUs, `traces` and `score` run one llama-server per GPU.
+
+### Second run: more training tasks (`POOL=1`)
+
+The first LoRA (`lora-r16`, 21 dev tasks) scored about the same as the base model. Its data are the
+model's own correct answers, so turns it rarely gets right give it little to learn from. `POOL=1` adds
+the BFCL long-context tasks that are in neither our test nor our dev split: by default the 44 that use
+TradingBot or MessageAPI together with one other tool class (`POOL_ALL=1`: all 167). They are other
+scenarios, so the test set stays untouched (`lora/make_pool_split.py`; the leak check still refuses any
+test task). Turns the model passed in every seed keep 1 version (`EASY_MAX=1`), the others up to 4, so
+harder turns weigh more. Validation uses the same 3 dev tasks as the first run.
+
+```bash
+POOL=1 bash lora/run_lora.sh traces     # the first run's traces are reused; then the extra tasks
+POOL=1 bash lora/run_lora.sh data
+POOL=1 bash lora/run_lora.sh train
+POOL=1 bash lora/run_lora.sh quantize   # -> $OUT_DIR/models/qwen3-4b-lora-r16-pool-q4_k_m.gguf
+POOL=1 bash lora/run_lora.sh score
+```
+
+Outputs are named `lora-r16-pool`, so the first run's files are kept. `POOL_SEEDS` sets the seeds for the
+extra tasks (default: `SEEDS`).
+
+## Task 6: depth pruning + LoRA repair (Qwen3-4B)
+
+The spec's Task 6 asks for at least one further compression step; structured pruning with a light recovery
+fine-tune is one of its three options. Here: remove the `PRUNE_N` least important of Qwen3-4B's 36 decoder
+layers, then repair the shallower model with the LoRA pipeline above. The traces come from the full 4B, so
+the full model teaches the pruned one. Removing whole layers keeps a standard Qwen3 graph, so the model
+converts to GGUF and runs in llama.cpp unchanged (`prune` checks both).
+
+How layers are ranked (`lora/prune_layers.py`): block influence from ShortGPT, BI = mean over tokens of
+1 - cos(layer input, layer output), on 64 chunks of 512 tokens of `quant/artifacts/calib_traces.txt`
+(dev tasks only). Lowest BI goes first; the first and last layers are never removed. `prune_info.json`
+keeps every layer's score and the held-out perplexity before and after.
+
+```bash
+export PRUNE_N=4                    # 4 of 36 layers, about 11% fewer weights
+bash lora/run_lora.sh setup         # every session
+bash lora/run_lora.sh traces        # full 4B F16 on the dev tasks (skip if already done)
+bash lora/run_lora.sh data
+bash lora/run_lora.sh prune         # ~20 min: prune, GGUF, imatrix, Q4_K_M, load check
+bash lora/run_lora.sh prune_score   # ~1 h: pruned WITHOUT repair, 18 test tasks x 3 seeds (ablation)
+bash lora/run_lora.sh train         # LoRA repair on the pruned model
+bash lora/run_lora.sh quantize      # merged -> imatrix -> Q4_K_M
+bash lora/run_lora.sh score         # pruned + repaired, 18 test tasks x 3 seeds
+```
+
+Files: `$OUT_DIR/models/qwen3-4b-prune4-q4_k_m.gguf` (pruned only) and
+`$OUT_DIR/models/qwen3-4b-lora-r16-prune4-q4_k_m.gguf` (pruned + repaired); copy either to the Pi's
+`~/models/` for the speed check. Compare both with the base 4B Q4_K_M + traces imatrix:
+0.829 +- 0.013 official per-turn, 30/54 sessions (`results/gpu_4b_q4_k_m_traces_fa0_cache_think_18_tasks_filt_seed*`).
+Push `$OUT_DIR/results/lora_eval/` and `$OUT_DIR/prune4_info.json` for the report.
+
+Checked here (CPU, tiny random Qwen3, `tests/test_prune_layers.py`): the lowest-score layers are removed
+and the ends kept, the rest are renumbered so the KV cache still lines up (greedy output with and without
+the cache is identical), and the pruned model saves and reloads. Not checked here: the GGUF conversion and
+the real 4B scores, which `prune` does on the GPU before any training.
 
 ## Starting settings and how to change them
 
@@ -149,3 +225,24 @@ Not verified yet, check on the GPU machine:
   3 seeds; a gain smaller than that spread is not evidence.
 - That the merged model scores the same in F16 as in BF16: score the merged GGUF on the GPU
   before using Pi time.
+
+### Decision-point probe (`lora/probe_decisions.py`, `lora/probe.sh`)
+
+Before training on answers at the base model's failure points, this checks whether right answers
+exist there. `find` lists every real failure point in the dev traces (a failed turn with no earlier
+failure in the session, at the first step where the model left the expected calls) with its exact
+request from `transcripts.jsonl`. `probe.sh` sends each point K times to a model and grades the first
+action: right (the expected next call), lookup (another read call), wrong, no_call or invalid. `report`
+compares models. It looks at the first action only, not at whether the turn would then pass.
+
+### Training on the issues (`lora/build_decision_data.py`)
+
+Builds a training set from the right answers the probe found at failure points, gathered from as many
+dev tasks as possible (our dev split and the extra BFCL tasks of `make_pool_split.py`). It balances by
+issue, not by task: at most `--per-point` answers per point, `--per-task` per task and `--per-kind`
+per kind of mistake. Whole tasks are held out (the split's 3 val tasks plus `--holdout-frac` of the
+others): their points go to `val.jsonl`, so the validation loss measures the decision on tasks never
+trained on, and to `probe_heldout.jsonl`, to probe each issue before and after training. Normal
+examples from `build_sft_data` are mixed in (`--normal-ratio`) so the model doesn't start making calls
+where none are needed. Train on it with `DATA_DIR=<folder> NAME=<name> bash lora/run_lora.sh train`;
+`KEEP_F16=1` on `quantize` keeps the merged F16 for the probe.

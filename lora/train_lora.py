@@ -36,6 +36,25 @@ def dtype_kw(dtype) -> dict:
     return {"dtype": dtype} if (major, minor) >= (4, 56) else {"torch_dtype": dtype}
 
 
+def prefer_memory_efficient_attention() -> str:
+    """Keep SDPA off its math kernel for grouped-query attention (Qwen3-4B: 32 query, 8 key/value heads).
+
+    transformers passes enable_gqa=True to torch SDPA when there is no attention mask. On GPUs without
+    flash attention (T4) the memory-efficient kernel may not take that, and SDPA silently falls back to
+    the math kernel, which stores the full sequence x sequence score matrix: out of memory at a few
+    thousand tokens. With use_gqa_in_sdpa returning False, transformers repeats the key/value heads first
+    (a small copy) and SDPA can use the memory-efficient kernel. Same remedy as transformers PR #46960,
+    which applies it only for head_dim > 256."""
+    try:
+        import transformers.integrations.sdpa_attention as sdpa
+    except ImportError:
+        return "transformers.integrations.sdpa_attention not found: attention left as is"
+    if not hasattr(sdpa, "use_gqa_in_sdpa"):
+        return "use_gqa_in_sdpa not found in this transformers: attention left as is"
+    sdpa.use_gqa_in_sdpa = lambda *args, **kwargs: False
+    return "grouped-query key/value heads repeated before SDPA (memory-efficient kernel)"
+
+
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
 
@@ -153,6 +172,8 @@ def main(argv=None):
     use = a.dtype if a.dtype != "auto" else ("bf16" if native_bf16 else "fp16")
     amp_dtype = torch.bfloat16 if use == "bf16" else torch.float16
     print(f"GPU {torch.cuda.get_device_name(0)}: computing in {use}", flush=True)
+    if a.attn == "sdpa":
+        print("attention:", prefer_memory_efficient_attention(), flush=True)
     model = AutoModelForCausalLM.from_pretrained(a.model, attn_implementation=a.attn, **dtype_kw(amp_dtype))
     model.to(device)
     model.config.use_cache = False

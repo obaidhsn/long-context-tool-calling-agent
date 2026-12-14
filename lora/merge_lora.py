@@ -24,9 +24,13 @@ def main(argv=None):
     ap.add_argument("--model", required=True, help="original HF folder (Qwen/Qwen3-1.7B)")
     ap.add_argument("--adapter", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--device", default="auto",
+                    help="auto (GPU if present: needs less host RAM, which matters for 4B), cuda or cpu")
     a = ap.parse_args(argv)
 
-    base = AutoModelForCausalLM.from_pretrained(a.model, **dtype_kw(torch.bfloat16))
+    device = ("cuda" if torch.cuda.is_available() else "cpu") if a.device == "auto" else a.device
+    base = AutoModelForCausalLM.from_pretrained(a.model, **dtype_kw(torch.bfloat16), low_cpu_mem_usage=True)
+    base.to(device)
     merged = PeftModel.from_pretrained(base, a.adapter).merge_and_unload()
     out = Path(a.out)
     merged.save_pretrained(out, safe_serialization=True)
@@ -35,7 +39,7 @@ def main(argv=None):
     gen = Path(a.model) / "generation_config.json"
     if gen.exists():
         shutil.copy(gen, out / "generation_config.json")
-    print(f"merged model -> {out}")
+    print(f"merged model ({device}) -> {out}")
 
 
 if __name__ == "__main__":

@@ -30,6 +30,11 @@ EXTRA=${EXTRA:-data/long_tasks.jsonl}
 # Same harness setup as the final config: prompt caching + Task 7 tool-output filter.
 # FLAGS="" reproduces the older unfiltered setup.
 FLAGS=${FLAGS---cache-prompt --filter-outputs}
+# llama-server options of the final config: flash attention off (the "fa0" GPU runs, -fa off on the Pi).
+# --cache-ram 2048: llama-server's host-RAM prompt cache defaults to 8 GiB per server, which ran
+# servers out of memory in quant/. The slot's own KV cache still
+# serves prefix reuse, so outputs do not change (quant/pipeline.py).
+SERVER_ARGS=${SERVER_ARGS--fa off --cache-ram 2048}
 MANIFEST=${MANIFEST:-data/lora/manifest.json}
 OUT_ROOT=${OUT_ROOT:-results/lora_eval}
 
@@ -47,8 +52,8 @@ esac
 lora_args=()
 [[ -n "$LORA" ]] && lora_args=(--lora "$LORA")
 mkdir -p "$OUT_ROOT"
-"$LLAMA_SERVER" -m "$MODEL" ${lora_args[@]+"${lora_args[@]}"} -c "$CTX" -ngl 99 --jinja -np 1 \
-  --host 127.0.0.1 --port "$PORT" > "$OUT_ROOT/${NAME}_${WHICH}_server.log" 2>&1 &
+"$LLAMA_SERVER" -m "$MODEL" ${lora_args[@]+"${lora_args[@]}"} -c "$CTX" -ngl 99 --jinja -np 1 $SERVER_ARGS \
+  --host 127.0.0.1 --port "$PORT" > "$OUT_ROOT/${NAME}_${WHICH}_server_$PORT.log" 2>&1 &
 SERVER_PID=$!
 trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
 for _ in $(seq 1 600); do curl -sf "http://127.0.0.1:$PORT/health" >/dev/null && break; sleep 1; done

@@ -46,7 +46,7 @@ def read_jsonl(path: Path) -> list[dict]:
 
 def split_ids(split: dict) -> tuple[set[str], set[str]]:
     test = set(split["test"]) | set(split.get("extra_test", []))
-    dev = set(split["trace"]) | set(split.get("extra_trace", []))
+    dev = set(split["trace"]) | set(split.get("extra_trace", [])) | set(split.get("dev_also", []))
     if test & dev:
         raise LeakError(f"split assigns tasks to both test and dev: {sorted(test & dev)}")
     return dev, test
@@ -148,6 +148,7 @@ def collect(runs: list[Path], dev: set[str], test: set[str]) -> tuple[dict, dict
     """Group passing turns: (task, turn) -> list of candidates, each a list of request records."""
     groups: dict[tuple[str, int], list[dict]] = defaultdict(list)
     stats = defaultdict(int)
+    attempts = stats.setdefault("_attempts", defaultdict(int))     # (task, turn) -> runs that reached it
     for run in runs:
         check_run(run, dev, test)
         verdict = turn_verdicts(run)
@@ -166,6 +167,7 @@ def collect(runs: list[Path], dev: set[str], test: set[str]) -> tuple[dict, dict
                   f"steps are dropped", file=sys.stderr)
         for key, recs in by_turn.items():
             stats["turns_seen"] += 1
+            attempts[key] += 1
             if not verdict.get(key, False):
                 stats["turns_failed"] += 1
                 continue
@@ -211,10 +213,13 @@ def build(args) -> dict:
         runs.append(r)
     models = check_models(runs, args.model_match, args.allow_mixed_models)
     groups, stats = collect(runs, dev, test)
+    attempts = stats.pop("_attempts", {})
 
     rng = random.Random(args.seed)
     if args.val_tasks is not None:
         val_tasks = {t for t in args.val_tasks.split(",") if t}
+    elif split.get("val_tasks") is not None:       # pool split (lora.make_pool_split)
+        val_tasks = set(split["val_tasks"])
     else:
         bfcl_dev = sorted(set(split["trace"]))
         val_tasks = set(random.Random(args.seed).sample(bfcl_dev, min(args.n_val, len(bfcl_dev))))
@@ -233,7 +238,16 @@ def build(args) -> dict:
     try:
         for (task, turn) in sorted(groups):
             part = "val" if task in val_tasks else "train"
-            for cand in pick(groups[(task, turn)], args.max_per_turn, rng):
+            cands = groups[(task, turn)]
+            k = args.max_per_turn
+            easy_max = getattr(args, "easy_max", None)
+            # a turn passed in every run is easy: keep fewer copies, so hard turns weigh more
+            if easy_max is not None and len(cands) >= attempts.get((task, turn), 0):
+                k = min(k, easy_max)
+                counts["easy_turns"] += 1
+            elif easy_max is not None:
+                counts["hard_turns"] += 1
+            for cand in pick(cands, k, rng):
                 for rec in cand["steps"]:
                     msgs = rec["messages"] + [target_message(rec["response"])]
                     n_chars = sum(len(json.dumps(m, ensure_ascii=False)) for m in msgs) + \
@@ -255,7 +269,7 @@ def build(args) -> dict:
 
     manifest = {
         "runs": [str(r) for r in runs], "models": models, "split": args.split, "val_tasks": sorted(val_tasks),
-        "max_per_turn": args.max_per_turn, "seed": args.seed, "max_chars": args.max_chars,
+        "max_per_turn": args.max_per_turn, "easy_max": getattr(args, "easy_max", None), "seed": args.seed, "max_chars": args.max_chars,
         "stats": dict(stats), "examples": dict(counts),
         "approx_tokens": {k: int(v / 3.5) for k, v in chars.items()},   # rough: ~3.5 chars per token
         "longest_example_chars": longest, "examples_per_task": dict(sorted(per_task.items())),
@@ -273,6 +287,8 @@ def main(argv=None):
     ap.add_argument("--val-tasks", help="comma-separated dev task IDs held out for validation")
     ap.add_argument("--n-val", type=int, default=3, help="if --val-tasks is not given: BFCL dev tasks to hold out")
     ap.add_argument("--max-per-turn", type=int, default=4, help="max sampled versions kept per (task, turn)")
+    ap.add_argument("--easy-max", type=int, default=None,
+                    help="max versions kept for a turn that passed in every run (default: same as --max-per-turn)")
     ap.add_argument("--max-chars", type=int, default=0, help="drop examples longer than this (0 = keep all)")
     ap.add_argument("--seed", type=int, default=624)
     ap.add_argument("--model-match", help="every run's GGUF name must contain this, e.g. qwen3-4b or qwen3-1.7b")
