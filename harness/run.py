@@ -189,7 +189,7 @@ def main():
         t0 = time.monotonic()
         proc = subprocess.Popen(shlex.split(a.launch_server), stdout=open(out / "server.log", "w"),
                                 stderr=subprocess.STDOUT)
-        server.wait_ready(max_wait_s=1800)
+        server.wait_ready(max_wait_s=1800, proc=proc)
         cold_start_s = time.monotonic() - t0
         log.info('server_ready cold_start_s=%.1f',cold_start_s)
     elif not server.health():

@@ -7,7 +7,7 @@
 #   REC=1 bash scripts/demo_pi.sh                             # also record the terminal (backup video)
 #
 # Options: MODEL (file in ~/models, no .gguf; default qwen3-4b-q4_k_m-traces, the final model)  THINKING=on|off
-#          SHOW_THINKING=1  CTX=16384  SERVER_EXTRA="--no-mmap" (extra llama-server flags)
+#          SHOW_THINKING=1  CTX=16384  SERVER_EXTRA="--load-mode none" (extra llama-server flags)
 #          EXTRA="any other harness.demo flags"
 cd "$(dirname "$0")/.." || exit 1
 B="third_party/gorilla/berkeley-function-call-leaderboard"

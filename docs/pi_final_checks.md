@@ -32,10 +32,26 @@ It starts from a real BFCL state and has a functional check for each turn:
 3. "Send Alice (USR003) exactly: 'Bought 12 SYNX today.'" -> `send_message(...)`
 
 `bash scripts/demo_pi.sh` now runs this task on the final model (4B Q4_K_M + traces imatrix) by default.
+Recorded on 14 Dec with `CTX=8192`: 3/3 turns passed, turn 2 bought at 345.67 (the price from turn 1),
+96% of prompt tokens from the cache, about 15 minutes in total. Browser player: `results/demo/demo_player.html`
+(waits for Enter shortened to 3 s, model time unchanged); transcript: `results/demo/transcript_a1_demo_1_20261214_1800.txt`.
 
 ## 4B memory on the Pi
 
-The 18-task 4B run peaked at 7,571 MiB server RSS on the 8 GB Pi (1.7B: 4,196 MiB). RSS counts the
-memory-mapped GGUF too, so `scripts/pi_mem_check.sh` splits the peak into llama.cpp's own buffers and
-the mapped file, and tries `--no-mmap` and an 8k context (our 4B sessions peak at 6,761 tokens). Results go
-to `results/pi_mem_check.md`.
+The 18-task 4B run peaked at 7,571 MiB server RSS on the 8 GB Pi (1.7B: 4,196 MiB). RSS also counts
+the memory-mapped GGUF, which Linux can drop and re-read, so the lowest MemAvailable of the whole Pi
+is the better measure of real pressure. `scripts/pi_mem_check.sh` ran turn 1 of the demo task per variant
+(`results/pi_mem_check.md`, 14 Dec):
+
+| Server setting | Peak server RSS | Lowest MemAvailable (whole Pi) | Turn 1 | First call |
+|---|---|---|---|---|
+| default, `-c 16384` | 7,414 MiB | 2,562 MiB | passed | 279 s |
+| **`-c 8192`** | **6,294 MiB** | **3,751 MiB** | passed | 278 s |
+
+- An 8k context saves about 1.1 GB at the same speed. Our 4B sessions peak at 6,761 tokens with the
+  filter, so 8k is enough; the final demo runs with it.
+- Even at 16k the Pi kept 2.5 GB free, so the 7.4 GB RSS overstates the pressure.
+- The `--no-mmap` variants did not run: our llama.cpp (`efbf6e80a`) replaced that flag with
+  `--load-mode none` (`common/arg.cpp`), so the server exited at once with `invalid argument`. The script
+  now uses `--load-mode none`, and the harness stops as soon as a launched server exits (it used to
+  wait 30 minutes).

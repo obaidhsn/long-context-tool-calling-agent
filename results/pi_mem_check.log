@@ -1,0 +1,13 @@
+09:25:25 default: -c 16384
+BFCL: session_success=0.0 per_turn_accuracy=1.0 calls matched=1/1 wrong_args=0 missed=0 extra=0 -> results/pi_mem_default/bfcl_scores.json
+09:33:35 nommap: -c 16384 --no-mmap
+harness.llm_client.ServerError: llama-server did not become ready
+10:03:38 c8k: -c 8192
+BFCL: session_success=0.0 per_turn_accuracy=1.0 calls matched=1/1 wrong_args=0 missed=0 extra=0 -> results/pi_mem_c8k/bfcl_scores.json
+10:11:09 nommap_c8k: -c 8192 --no-mmap
+harness.llm_client.ServerError: llama-server did not become ready
+| variant | peak RSS MiB | of which own buffers (anon) | of which mapped file | lowest MemAvailable MiB | turn 1 passed | first call s |
+|---|---|---|---|---|---|---|
+| default | 28 | 16 | 11 | 2562 | 1/1 | 279 |
+| c8k | 29 | 17 | 11 | 3751 | 1/1 | 278 |
+-> results/pi_mem_check.md

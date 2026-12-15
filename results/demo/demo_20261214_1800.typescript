@@ -1,0 +1,77 @@
+Script started on 2026-12-14 18:00:19+05:00 [COMMAND="python3 -m harness.demo --bfcl-root third_party/gorilla/berkeley-function-call-leaderboard --task a1_demo_1 --ctx 8192 --thinking on --launch-server "/home/edge_maria/llama.cpp/build-baseline/bin/llama-server -m /home/edge_maria/models/qwen3-4b-q4_k_m-traces.gguf -c 8192 -t 2 -tb 4 -fa off --jinja -np 1 --port 8080 --cache-ram 0 " --replay --save results/demo/transcript_a1_demo_1_20261214_1800.txt " TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="99" LINES="29"]
+starting llama-server ...
+server ready in 38 s
+[1mTask a1_demo_1: 3 scripted turns · tools 30 · thinking on · filter on · 55°C · RAM used 4.0/7.9 GiB[0m
+[2mWarming up: loading the tool list into the prompt cache ...[0m[2m 3,091 tokens in 192 s[0m
+[2mReplay mode: press Enter (or /next) to send the next scripted turn.[0m
+[2mType /help for commands.[0m
+[2m
+[turn 1/3] next: I'm curious about Synex today. What is SYNX trading at right now?[0m
+
+[1;34m
+you> I'm curious about Synex today. What is SYNX trading at right now?[0m
+[2m  thinking[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m
+[35m  [████████░░░░░░░░░░░░] context 3,107/8,192 tok · cached 3,085 · prefill 22 in 2.0 s (10.9 tok/s) · decode 210 in 65.8 s (3.2 tok/s) · 67°C · RAM used 4.1/7.9 GiB[0m
+[36m  → get_stock_info(symbol='SYNX')[0m
+[32m    ← {"price": 345.67, "percent_change": 0.11, "volume": 2.112, "MA(5)": [234.34, 212.46, 228.56, 209.19, 223.68, 242.5, 225.93, 219.47, 241.34, 208.85, 232.41, 219.51, 240.59, 200.59, 205.85, 237.24, 203.…  [7,983 chars → 462 shown][0m
+[2m  thinking[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[1m
+agent> [0m[1mThe[0m[1m current[0m[1m price[0m[1m of[0m[1m Syn[0m[1mex[0m[1m ([0m[1mSY[0m[1mNX[0m[1m)[0m[1m is[0m[1m **[0m[1m$[0m[1m3[0m[1m4[0m[1m5[0m[1m.[0m[1m6[0m[1m7[0m[1m**,[0m[1m with[0m[1m a[0m[1m **[0m[1m0[0m[1m.[0m[1m1[0m[1m1[0m[1m%[0m[1m increase[0m[1m**[0m[1m today[0m[1m.[0m[1m The[0m[1m trading[0m[1m volume[0m[1m is[0m[1m **[0m[1m2[0m[1m.[0m[1m1[0m[1m1[0m[1m2[0m[1m million[0m[1m shares[0m[1m**[0m[1m.[0m[1m 
+
+[0m[1mFor[0m[1m deeper[0m[1m analysis[0m[1m,[0m[1m the[0m[1m [0m[1m5[0m[1m-day[0m[1m ([0m[1mMA[0m[1m([0m[1m5[0m[1m))[0m[1m and[0m[1m [0m[1m2[0m[1m0[0m[1m-day[0m[1m ([0m[1mMA[0m[1m([0m[1m2[0m[1m0[0m[1m))[0m[1m moving[0m[1m averages[0m[1m are[0m[1m available[0m[1m,[0m[1m though[0m[1m the[0m[1m full[0m[1m data[0m[1m series[0m[1m is[0m[1m truncated[0m[1m in[0m[1m the[0m[1m response[0m[1m.[0m[1m Let[0m[1m me[0m[1m know[0m[1m if[0m[1m you[0m[1m'd[0m[1m like[0m[1m further[0m[1m details[0m[1m![0m
+[35m  [█████████░░░░░░░░░░░] context 3,520/8,192 tok · cached 3,107 · prefill 413 in 33.0 s (12.5 tok/s) · decode 351 in 116.2 s (3.0 tok/s) · 64°C · RAM used 4.1/7.9 GiB[0m
+[35m  turn time 217 s[0m
+[1;32m  PASS turn 1: matches BFCL's answer: get_stock_info(symbol='SYNX')[0m
+[2m
+[turn 2/3] next: Nice. Please add SYNX to my watchlist, then buy 12 shares of it at exactly the price you just found.[0m
+
+[1;34m
+you> Nice. Please add SYNX to my watchlist, then buy 12 shares of it at exactly the price you just found.[0m
+[2m  thinking[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m
+[35m  [█████████░░░░░░░░░░░] context 3,654/8,192 tok · cached 3,520 · prefill 134 in 11.2 s (12.0 tok/s) · decode 220 in 73.1 s (3.0 tok/s) · 67°C · RAM used 4.1/7.9 GiB[0m
+[36m  → add_to_watchlist(stock='SYNX')[0m
+[32m    ← {"watchlist": ["NVDA", "SYNX"]}[0m
+[36m  → place_order(order_type='Buy', symbol='SYNX', price=345.67, amount=12)[0m
+[32m    ← {"order_id": 12446, "order_type": "Buy", "status": "Pending", "price": 345.67, "amount": 12}[0m
+[2m  thinking[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[1m
+agent> [0m[1mYour[0m[1m SY[0m[1mNX[0m[1m ([0m[1mSY[0m[1mNX[0m[1m)[0m[1m has[0m[1m been[0m[1m successfully[0m[1m added[0m[1m to[0m[1m the[0m[1m watch[0m[1mlist[0m[1m,[0m[1m and[0m[1m a[0m[1m buy[0m[1m order[0m[1m for[0m[1m **[0m[1m1[0m[1m2[0m[1m shares[0m[1m**[0m[1m at[0m[1m **[0m[1m$[0m[1m3[0m[1m4[0m[1m5[0m[1m.[0m[1m6[0m[1m7[0m[1m**[0m[1m has[0m[1m been[0m[1m placed[0m[1m.[0m[1m 
+
+[0m[1m**[0m[1mOrder[0m[1m Details[0m[1m:[0m[1m**
+[0m[1m-[0m[1m Order[0m[1m ID[0m[1m:[0m[1m [0m[1m1[0m[1m2[0m[1m4[0m[1m4[0m[1m6[0m[1m
+[0m[1m-[0m[1m Status[0m[1m:[0m[1m Pending[0m[1m
+[0m[1m-[0m[1m Type[0m[1m:[0m[1m Buy[0m[1m
+[0m[1m-[0m[1m Price[0m[1m:[0m[1m $[0m[1m3[0m[1m4[0m[1m5[0m[1m.[0m[1m6[0m[1m7[0m[1m
+[0m[1m-[0m[1m Amount[0m[1m:[0m[1m [0m[1m1[0m[1m2[0m[1m shares[0m[1m
+
+[0m[1mLet[0m[1m me[0m[1m know[0m[1m if[0m[1m you[0m[1m'd[0m[1m like[0m[1m to[0m[1m adjust[0m[1m the[0m[1m order[0m[1m or[0m[1m need[0m[1m further[0m[1m assistance[0m[1m![0m
+[35m  [█████████░░░░░░░░░░░] context 3,793/8,192 tok · cached 3,654 · prefill 139 in 11.6 s (12.0 tok/s) · decode 316 in 107.3 s (2.9 tok/s) · 66°C · RAM used 4.1/7.9 GiB[0m
+[35m  turn time 203 s[0m
+[1;32m  PASS turn 2: matches BFCL's answer: add_to_watchlist(stock='SYNX'), place_order(order_type='Buy', symbol='SYNX', price=345.67, amount=12)[0m
+[2m
+[turn 3/3] next: Last thing: let Alice know. Her user id is USR003. Send her exactly this message: 'Bought 12 SYNX today.'[0m
+
+[1;34m
+you> Last thing: let Alice know. Her user id is USR003. Send her exactly this message: 'Bought 12 SYNX today.'[0m
+[2m  thinking[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m
+[35m  [██████████░░░░░░░░░░] context 3,938/8,192 tok · cached 3,793 · prefill 145 in 12.6 s (11.5 tok/s) · decode 213 in 72.8 s (2.9 tok/s) · 64°C · RAM used 4.1/7.9 GiB[0m
+[36m  → send_message(receiver_id='USR003', message='Bought 12 SYNX today.')[0m
+[32m    ← {"sent_status": true, "message_id": {"new_id": 67410}, "message": "Message sent to 'USR003' successfully."}[0m
+[2m  thinking[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[2m.[0m[1m
+agent> [0m[1mThe[0m[1m message[0m[1m "[0m[1mB[0m[1mought[0m[1m [0m[1m1[0m[1m2[0m[1m SY[0m[1mNX[0m[1m today[0m[1m."[0m[1m has[0m[1m been[0m[1m successfully[0m[1m sent[0m[1m to[0m[1m **[0m[1mAlice[0m[1m**[0m[1m ([0m[1muser[0m[1m ID[0m[1m:[0m[1m US[0m[1mR[0m[1m0[0m[1m0[0m[1m3[0m[1m).[0m[1m 
+
+[0m[1m**[0m[1mStatus[0m[1m:**[0m[1m  
+[0m[1m-[0m[1m **[0m[1mSent[0m[1m:**[0m[1m ✅[0m[1m Success[0m[1m  
+[0m[1m-[0m[1m **[0m[1mMessage[0m[1m ID[0m[1m:**[0m[1m [0m[1m6[0m[1m7[0m[1m4[0m[1m1[0m[1m0[0m[1m  
+
+[0m[1mLet[0m[1m me[0m[1m know[0m[1m if[0m[1m you[0m[1m need[0m[1m anything[0m[1m else[0m[1m![0m
+[35m  [██████████░░░░░░░░░░] context 4,025/8,192 tok · cached 3,938 · prefill 87 in 7.7 s (11.3 tok/s) · decode 359 in 125.1 s (2.9 tok/s) · 64°C · RAM used 4.1/7.9 GiB[0m
+[35m  turn time 218 s[0m
+[1;32m  PASS turn 3: matches BFCL's answer: send_message(receiver_id='USR003', message='Bought 12 SYNX today.')[0m
+/stst  ats
+[35m  requests 6 · prompt tokens 22,037 (96% from cache) · prefill 78 s · decode 1,669 tok in 560 s · tool output 8,213 → 692 chars · turns passed 3/3[0m
+^[[A^[[A        /stats
+[35m  requests 6 · prompt tokens 22,037 (96% from cache) · prefill 78 s · decode 1,669 tok in 560 s · tool output 8,213 → 692 chars · turns passed 3/3[0m
+/quit
+
+[35m  requests 6 · prompt tokens 22,037 (96% from cache) · prefill 78 s · decode 1,669 tok in 560 s · tool output 8,213 → 692 chars · turns passed 3/3[0m
+
+Script done on 2026-12-14 19:36:25+05:00 [COMMAND_EXIT_CODE="0"]

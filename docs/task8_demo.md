@@ -68,8 +68,10 @@ python3 scripts/typescript_to_cast.py results/demo/X.typescript results/demo/X.t
 python3 scripts/cast_to_html.py results/demo/X.cast results/demo/demo_player.html
 ```
 
-`results/demo/demo_player.html` is the 10 Dec recording (task 100, Q4_K_M + imatrix, 2/2 PASS,
-7 minutes), with 1×/2×/4× speed and "skip long waits".
+`results/demo/demo_player.html` is the 14 Dec recording of the final stack (4B Q4_K_M + imatrix, 8k context,
+demo task a1_demo_1, 3/3 PASS, about 15 minutes), with 1×/2×/4× speed and "skip long waits". Add
+`--max-input-wait 3` to `typescript_to_cast.py` to shorten the waits for Enter. The 10 Dec 1.7B recording
+(task 100) is `results/demo/demo_player_1.7b_task100.html`.
 
 ## Test without a model
 

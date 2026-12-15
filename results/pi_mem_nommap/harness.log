@@ -1,0 +1,4 @@
+2026-12-14 09:33:35,437 INFO    harness | logging_ready level=INFO file_enabled=True
+2026-12-14 09:33:35,451 INFO    harness.bfcl_env | bfcl_tasks_loaded count=200
+2026-12-14 09:33:35,452 INFO    harness.llm_client | server_wait_ready timeout_s=1800.0
+2026-12-14 10:03:35,685 ERROR   harness.llm_client | server_timeout

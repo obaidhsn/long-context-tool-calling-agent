@@ -1,0 +1,14 @@
+Script started on 2026-12-14 17:48:45+05:00 [COMMAND="python3 -m harness.demo --bfcl-root third_party/gorilla/berkeley-function-call-leaderboard --task a1_demo_1 --ctx 8192 --thinking on --launch-server "/home/edge_maria/llama.cpp/build-baseline/bin/llama-server -m /home/edge_maria/models/qwen3-4b-q4_k_m-traces.gguf -c 8192 -t 2 -tb 4 -fa off --jinja -np 1 --port 8080 --cache-ram 0 --no-mmap" --replay --save results/demo/transcript_a1_demo_1_20261214_1748.txt " TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="99" LINES="29"]
+starting llama-server ...
+^CTraceback (most recent call last):
+  File [35m"<frozen runpy>"[0m, line [35m198[0m, in [35m_run_module_as_main[0m
+  File [35m"<frozen runpy>"[0m, line [35m88[0m, in [35m_run_code[0m
+  File [35m"/home/edge_maria/long-context-tool-calling-agent/harness/demo.py"[0m, line [35m396[0m, in [35m<module>[0m
+    [31mmain[0m[1;31m()[0m
+    [31m~~~~[0m[1;31m^^[0m
+  File [35m"/home/edge_maria/long-context-tool-calling-agent/harness/demo.py"[0m, line [35m385[0m, in [35mmain[0m
+    [31mtime.sleep[0m[1;31m(1)[0m
+    [31m~~~~~~~~~~[0m[1;31m^^^[0m
+[1;35mKeyboardInterrupt[0m
+
+Script done on 2026-12-14 17:52:19+05:00 [COMMAND_EXIT_CODE="130"]

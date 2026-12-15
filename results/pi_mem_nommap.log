@@ -1,0 +1,20 @@
+2026-12-14 09:33:35,437 INFO    harness | logging_ready level=INFO file_enabled=True
+2026-12-14 09:33:35,451 INFO    harness.bfcl_env | bfcl_tasks_loaded count=200
+2026-12-14 09:33:35,452 INFO    harness.llm_client | server_wait_ready timeout_s=1800.0
+2026-12-14 10:03:35,685 ERROR   harness.llm_client | server_timeout
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/edge_maria/long-context-tool-calling-agent/harness/run.py", line 270, in <module>
+    main()
+    ~~~~^^
+  File "/home/edge_maria/long-context-tool-calling-agent/harness/debug_log.py", line 45, in wrapper
+    return fn(*args, **kwargs)
+  File "/home/edge_maria/long-context-tool-calling-agent/harness/run.py", line 192, in main
+    server.wait_ready(max_wait_s=1800)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/edge_maria/long-context-tool-calling-agent/harness/debug_log.py", line 45, in wrapper
+    return fn(*args, **kwargs)
+  File "/home/edge_maria/long-context-tool-calling-agent/harness/llm_client.py", line 47, in wait_ready
+    raise ServerError("llama-server did not become ready")
+harness.llm_client.ServerError: llama-server did not become ready

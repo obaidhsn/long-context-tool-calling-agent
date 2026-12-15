@@ -1,0 +1,20 @@
+2026-12-14 09:25:25,504 INFO    harness | logging_ready level=INFO file_enabled=True
+2026-12-14 09:25:25,519 INFO    harness.bfcl_env | bfcl_tasks_loaded count=200
+2026-12-14 09:25:25,528 INFO    harness.llm_client | server_wait_ready timeout_s=1800.0
+2026-12-14 09:26:03,628 INFO    harness.llm_client | server_ready elapsed_s=38.1
+2026-12-14 09:26:03,656 INFO    harness.pi_monitor | monitor_start on_pi=True pid=1580 period=1.0
+2026-12-14 09:26:03,656 INFO    harness.runner | session_start task=a1_demo_1 turns=3 cache=True
+2026-12-14 09:26:03,665 INFO    harness.runner | turn_start task=a1_demo_1 turn=1/1
+2026-12-14 09:26:03,665 INFO    harness.runner | request_start task=a1_demo_1 turn=0 step=0 messages=1
+2026-12-14 09:28:27,850 WARNING harness.pi_monitor | active_throttling flags=0x80008
+2026-12-14 09:28:38,246 WARNING harness.pi_monitor | active_throttling flags=0x80008
+2026-12-14 09:30:42,967 INFO    harness.runner | request_finish task=a1_demo_1 turn=0 step=0 wall_ms=279301.0 prompt=3107 cached=0 prefill_ms=197731.732 decode_ms=81521.809 tool_calls=1
+2026-12-14 09:30:42,967 INFO    harness.runner | tool_start task=a1_demo_1 turn=0 step=0 name=get_stock_info valid=True
+2026-12-14 09:30:42,968 INFO    harness.runner | tool_finish task=a1_demo_1 turn=0 step=0 name=get_stock_info elapsed_ms=0.4 result_chars=7983 shown_chars=462
+2026-12-14 09:30:42,968 INFO    harness.runner | request_start task=a1_demo_1 turn=0 step=1 messages=3
+2026-12-14 09:33:22,143 INFO    harness.runner | request_finish task=a1_demo_1 turn=0 step=1 wall_ms=159173.7 prompt=3520 cached=3107 prefill_ms=34004.464 decode_ms=125136.516 tool_calls=0
+2026-12-14 09:33:22,144 INFO    harness.runner | turn_finish task=a1_demo_1 turn=0 passed=True reason=None wall_ms=438478.2
+2026-12-14 09:33:22,144 INFO    harness.runner | session_finish task=a1_demo_1 success=False requests=2 wall_ms=438478.5
+2026-12-14 09:33:22,144 INFO    harness.pi_monitor | monitor_stop samples=425
+2026-12-14 09:33:22,155 INFO    harness.official_score | score_finish task=a1_demo_1 official=False turns_passed=1/1 calls_matched=1/1 wrong_args=0 missed=0 extra=0 harness=False agree=True
+2026-12-14 09:33:22,156 INFO    harness.official_score | bfcl_scores sessions=1 session_success=0.0 per_turn_accuracy=1.0 calls_matched=1/1 wrong_args=0 missed=0 extra=0 call_recall=1.0 call_precision=1.0 disagreements=0

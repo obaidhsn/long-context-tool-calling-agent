@@ -160,6 +160,11 @@ def main():
           "![Pareto: time vs accuracy](figures/pareto_time.png)", "",
           "![Pareto: energy vs accuracy](figures/pareto_energy.png)", "",
           "![Pareto: memory vs accuracy](figures/pareto_memory.png)", ""]
+    mem = R / "pi_mem_check.md"
+    if mem.is_file():  # deployment setting for the final stack: context size (docs/pi_final_checks.md)
+        md += ["## Final stack memory on the Pi (context size)", "",
+               *mem.read_text().splitlines()[2:], "",
+               "8k context: same speed, about 1.1 GB less; 4B sessions peak at 6,761 tokens. Used for the demo.", ""]
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs/lineage.md").write_text("\n".join(md))
     print("\n".join(lines))

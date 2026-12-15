@@ -34,10 +34,16 @@ class LlamaServer:
             return False
 
     @trace
-    def wait_ready(self, max_wait_s: float = 600) -> float:
+    def wait_ready(self, max_wait_s: float = 600, proc=None) -> float:
+        """Poll /health until ready. If proc (the launched server) exits first, fail at once
+        instead of waiting out max_wait_s (e.g. a bad flag makes llama-server exit immediately)."""
         log.info('server_wait_ready timeout_s=%.1f',max_wait_s)
         t0 = time.monotonic()
         while time.monotonic() - t0 < max_wait_s:
+            if proc is not None and proc.poll() is not None:
+                log.error("server_exited code=%s", proc.returncode)
+                raise ServerError(f"llama-server exited with code {proc.returncode} before it was ready "
+                                  "(see server.log in the run folder)")
             if self.health():
                 elapsed=time.monotonic()-t0
                 log.info('server_ready elapsed_s=%.1f',elapsed)

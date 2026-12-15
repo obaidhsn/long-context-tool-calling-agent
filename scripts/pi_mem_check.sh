@@ -4,7 +4,8 @@
 # Runs the first turn of the demo task (a1_demo_1) once per server variant, same settings as the final
 # runs (Q4_K_M + traces imatrix, -t 2 -tb 4 -fa off, prompt caching, tool-output filter):
 #   default        as the 18-task 4B run           (-c 16384, weights memory-mapped)
-#   nommap         --no-mmap                       (weights read into RAM once, no file-backed copy)
+#   nommap         --load-mode none                (no mmap: weights read into RAM once, no file-backed copy;
+#                                                   our llama.cpp efbf6e80a replaced --no-mmap with --load-mode)
 #   c8k            -c 8192                         (half the KV cache; our 4B sessions peak at 6,761 tokens)
 #   nommap_c8k     both
 # For each it logs the server's peak RSS split into anonymous memory (llama.cpp's own buffers) and
@@ -24,7 +25,7 @@ pgrep -f llama-server >/dev/null && { echo "a llama-server is already running (p
 sampler() {  # sampler <file>: every 2 s, server RSS split + the Pi's MemAvailable
   echo -e "t\trss_mib\tanon_mib\tfile_mib\tmem_available_mib" > "$1"
   while true; do
-    pid=$(pgrep -f "llama-server -m" | head -1)
+    pid=$(pgrep -x llama-server | head -1)   # the server process itself (the harness command line also contains "llama-server -m")
     a=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
     if [ -n "$pid" ] && [ -r /proc/$pid/status ]; then
       read -r rss anon file < <(awk '/^VmRSS/ {r=$2} /^RssAnon/ {a=$2} /^RssFile/ {f=$2} END {print int(r/1024), int(a/1024), int(f/1024)}' /proc/$pid/status)
@@ -37,9 +38,9 @@ sampler() {  # sampler <file>: every 2 s, server RSS split + the Pi's MemAvailab
 for v in $VARIANTS; do
   case $v in
     default)    FLAGS="-c 16384" ;;
-    nommap)     FLAGS="-c 16384 --no-mmap" ;;
+    nommap)     FLAGS="-c 16384 --load-mode none" ;;
     c8k)        FLAGS="-c 8192" ;;
-    nommap_c8k) FLAGS="-c 8192 --no-mmap" ;;
+    nommap_c8k) FLAGS="-c 8192 --load-mode none" ;;
     *) echo "unknown variant $v"; continue ;;
   esac
   OUT="results/pi_mem_$v"
@@ -67,9 +68,13 @@ for v in sys.argv[1].split():
         continue
     s = json.loads((d / "sessions.jsonl").read_text().splitlines()[0])
     m = list(csv.DictReader(open(d / "mem_samples.tsv"), delimiter="\t"))
+    # peak RSS from the harness monitor (it tracks the launched server's pid); the split from our samples,
+    # only if they caught the server (runs before the pgrep fix sampled the wrong process)
     peak = max(m, key=lambda r: int(r["rss_mib"])) if m else {}
+    if int(peak.get("rss_mib") or 0) < 500:
+        peak = {}
     low = min((int(r["mem_available_mib"]) for r in m), default=None)
-    rows.append(f"| {v} | {peak.get('rss_mib','-')} | {peak.get('anon_mib','-')} | {peak.get('file_mib','-')} | {low} | "
+    rows.append(f"| {v} | {s.get('peak_server_rss_mib', 0):.0f} | {peak.get('anon_mib','-')} | {peak.get('file_mib','-')} | {low} | "
                 f"{s['turns_passed']}/{s['n_turns_run']} | {s['warm_time_to_first_call_ms']/1000:.0f} |")
 Path("results/pi_mem_check.md").write_text("# 4B memory check on the Pi (demo task, turn 1)\n\n" + "\n".join(rows) + "\n")
 print("\n".join(rows)); print("-> results/pi_mem_check.md")

@@ -37,7 +37,7 @@ h1{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;text-wrap:balan
 </style>
 <div class="band">
 <h1>Live demo backup: the agent on the Raspberry Pi</h1>
-<p class="sub">Recorded on the Pi on __DATE__. Qwen3-1.7B Q4_K_M + imatrix, prompt caching and tool-output filter on, BFCL task 100. Press play; the recording runs at real speed unless you change it below.</p>
+<p class="sub">__SUB__ Press play; the recording runs at real speed unless you change it below.</p>
 <div id="player"></div>
 <div class="ctl" role="group" aria-label="Playback">
 <button data-speed="1" aria-pressed="true">1×</button><button data-speed="2" aria-pressed="false">2×</button><button data-speed="4" aria-pressed="false">4×</button>
@@ -73,18 +73,30 @@ make(0);
 """
 
 
-def main(cast_path, out_path, date="10 Dec 2026"):
+DEFAULT_SUB = ("Recorded on the Pi on 10 Dec 2026. Qwen3-1.7B Q4_K_M + imatrix, prompt caching and "
+               "tool-output filter on, BFCL task 100.")
+DEFAULT_FACTS = [["2 / 2", "turns passed, checked against BFCL"],
+                 ["7 min", "whole session, including server start"],
+                 ["95%", "of prompt tokens served from the cache"],
+                 ["8,048 → 527", "characters of tool output the model saw"]]
+
+
+def main(cast_path, out_path, sub=DEFAULT_SUB, facts=None):
     cast = Path(cast_path).read_text()
-    facts = [("2 / 2", "turns passed, checked against BFCL"),
-             ("7 min", "whole session, including server start"),
-             ("95%", "of prompt tokens served from the cache"),
-             ("8,048 → 527", "characters of tool output the model saw")]
+    facts = facts or DEFAULT_FACTS
     html = (TEMPLATE.replace("__CAST__", json.dumps(cast).replace("</", "<\\/"))
-            .replace("__DATE__", date)
+            .replace("__SUB__", sub)
             .replace("__FACTS__", "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in facts)))
     Path(out_path).write_text(html)
     print(f"{out_path}: {len(html):,} bytes")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("cast")
+    ap.add_argument("out")
+    ap.add_argument("--sub", default=DEFAULT_SUB, help="one line under the title: when, which model, which task")
+    ap.add_argument("--facts", help='JSON list of [figure, label] pairs shown under the player')
+    a = ap.parse_args()
+    main(a.cast, a.out, a.sub, json.loads(a.facts) if a.facts else None)
