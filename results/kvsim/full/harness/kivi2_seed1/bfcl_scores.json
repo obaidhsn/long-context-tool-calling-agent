@@ -1,0 +1,19 @@
+{
+  "num_sessions": 3,
+  "official_session_success_rate": 0.0,
+  "harness_session_success_rate": 0.0,
+  "official_per_turn_accuracy": 0.75,
+  "harness_per_turn_accuracy": 0.75,
+  "sessions_in_agreement": 3,
+  "disagreements": [],
+  "tool_calls": {
+    "expected": 13,
+    "made": 14,
+    "matched": 9,
+    "wrong_args": 0,
+    "missed": 4,
+    "extra": 5,
+    "call_recall": 0.6923,
+    "call_precision": 0.6429
+  }
+}

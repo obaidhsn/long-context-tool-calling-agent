@@ -1,0 +1,257 @@
+{
+  "kld": {
+    "model": "Qwen/Qwen3-1.7B",
+    "text": "/tmp/repo/quant/artifacts/eval_traces.txt",
+    "text_tokens": 67739,
+    "window": 8192,
+    "chunk": 512,
+    "validation": {
+      "tokens": 512,
+      "kld_mean": 1.7140766431111842e-05,
+      "kld_max": 0.0033763733226805925,
+      "top1_agree": 1.0,
+      "decode_kld_mean": 2.0105804651393555e-05,
+      "reference_nonfinite_rows": 0,
+      "finite": true,
+      "passed": true
+    },
+    "methods": {
+      "q8_0": {
+        "label": "llama.cpp q8_0 / q8_0 (sanity check)",
+        "kld_mean": 0.0005567690241150558,
+        "kld_p99": 0.004306789021939039,
+        "kld_max": 1.2940748929977417,
+        "top1_agree_pct": 97.74577021598816,
+        "scored_tokens": 12288,
+        "finite": true,
+        "kib_per_token_16k": 59.5,
+        "gib_16k": 0.9296875,
+        "gib_32k": 1.859375
+      },
+      "q4_0": {
+        "label": "llama.cpp q4_0 / q4_0",
+        "kld_mean": 0.8805786967277527,
+        "kld_p99": 8.426325798034668,
+        "kld_max": 29.683597564697266,
+        "top1_agree_pct": 50.81380009651184,
+        "scored_tokens": 12288,
+        "finite": true,
+        "kib_per_token_16k": 31.5,
+        "gib_16k": 0.4921875,
+        "gib_32k": 0.984375
+      },
+      "asym4_pt": {
+        "label": "4-bit min-max, keys and values per-token",
+        "kld_mean": 0.4491220712661743,
+        "kld_p99": 5.237456798553467,
+        "kld_max": 34.633995056152344,
+        "top1_agree_pct": 64.9658203125,
+        "scored_tokens": 12288,
+        "finite": true,
+        "kib_per_token_16k": 35.0,
+        "gib_16k": 0.546875,
+        "gib_32k": 1.09375
+      },
+      "kivi4_r0": {
+        "label": "KIVI 4-bit, no residual window",
+        "kld_mean": 0.0014481092803180218,
+        "kld_p99": 0.015285378322005272,
+        "kld_max": 1.670512318611145,
+        "top1_agree_pct": 94.22200322151184,
+        "scored_tokens": 12288,
+        "finite": true,
+        "kib_per_token_16k": 35.14569091796875,
+        "gib_16k": 0.5491514205932617,
+        "gib_32k": 1.0960264205932617
+      },
+      "kivi4": {
+        "label": "KIVI 4-bit, 128-token residual",
+        "kld_mean": 0.0014967020833864808,
+        "kld_p99": 0.015056788921356201,
+        "kld_max": 1.565832257270813,
+        "top1_agree_pct": 94.61262822151184,
+        "scored_tokens": 12288,
+        "finite": true,
+        "kib_per_token_16k": 35.74725341796875,
+        "gib_16k": 0.5585508346557617,
+        "gib_32k": 1.1054258346557617
+      },
+      "kivi2_r0": {
+        "label": "KIVI 2-bit, no residual window",
+        "kld_mean": 0.1879996508359909,
+        "kld_p99": 2.4921061992645264,
+        "kld_max": 10.135024070739746,
+        "top1_agree_pct": 68.3349609375,
+        "scored_tokens": 12288,
+        "finite": true,
+        "kib_per_token_16k": 21.17218017578125,
+        "gib_16k": 0.33081531524658203,
+        "gib_32k": 0.658940315246582
+      },
+      "kivi2": {
+        "label": "KIVI 2-bit, 128-token residual",
+        "kld_mean": 0.16613057255744934,
+        "kld_p99": 2.4044525623321533,
+        "kld_max": 12.537052154541016,
+        "top1_agree_pct": 70.80891728401184,
+        "scored_tokens": 12288,
+        "finite": true,
+        "kib_per_token_16k": 21.88311767578125,
+        "gib_16k": 0.34192371368408203,
+        "gib_32k": 0.670048713684082
+      }
+    },
+    "windows": 3,
+    "seconds": 96.9
+  },
+  "harness": {
+    "f16": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "early_detail_passed": 3,
+      "sessions": 9,
+      "session_success": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "per_turn_harness": [
+        0.8462,
+        0.8462,
+        0.8462
+      ],
+      "per_turn_official": [
+        0.8462,
+        0.8462,
+        0.8462
+      ],
+      "turns_passed": 33,
+      "turns_run": 39,
+      "call_validity": 1.0,
+      "aborted": 0,
+      "decode_per_request": 967.474358974359,
+      "minutes_per_session": 6.394815,
+      "prompt_reused": 0.8515793793182426,
+      "peak_gpu_gib": 7.057,
+      "per_task": {
+        "a1_long_context_1": 0,
+        "a1_long_context_4": 0,
+        "a1_long_context_6": 3
+      }
+    },
+    "q4_0": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "early_detail_passed": 0,
+      "sessions": 9,
+      "session_success": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_turn_harness": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_turn_official": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "turns_passed": 0,
+      "turns_run": 39,
+      "call_validity": 0.0,
+      "aborted": 0,
+      "decode_per_request": 2237.8205128205127,
+      "minutes_per_session": 8.520055,
+      "prompt_reused": 0.7474204751782845,
+      "peak_gpu_gib": 6.903,
+      "per_task": {
+        "a1_long_context_1": 0,
+        "a1_long_context_4": 0,
+        "a1_long_context_6": 0
+      }
+    },
+    "kivi4": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "early_detail_passed": 1,
+      "sessions": 9,
+      "session_success": [
+        0.3333,
+        0.0,
+        0.0
+      ],
+      "per_turn_harness": [
+        0.7692,
+        0.6154,
+        0.7692
+      ],
+      "per_turn_official": [
+        0.7692,
+        0.6154,
+        0.7692
+      ],
+      "turns_passed": 28,
+      "turns_run": 39,
+      "call_validity": 0.9523809523809523,
+      "aborted": 0,
+      "decode_per_request": 907.0897435897435,
+      "minutes_per_session": 5.8922888888888885,
+      "prompt_reused": 0.8536622436240787,
+      "peak_gpu_gib": 6.968,
+      "per_task": {
+        "a1_long_context_1": 0,
+        "a1_long_context_4": 0,
+        "a1_long_context_6": 1
+      }
+    },
+    "kivi2": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "early_detail_passed": 0,
+      "sessions": 9,
+      "session_success": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_turn_harness": [
+        0.7692,
+        0.75,
+        0.7692
+      ],
+      "per_turn_official": [
+        0.7692,
+        0.75,
+        0.7692
+      ],
+      "turns_passed": 29,
+      "turns_run": 38,
+      "call_validity": 0.9591836734693877,
+      "aborted": 1,
+      "decode_per_request": 663.6395348837209,
+      "minutes_per_session": 4.790725370370371,
+      "prompt_reused": 0.8478836289559512,
+      "peak_gpu_gib": 7.046,
+      "per_task": {
+        "a1_long_context_1": 0,
+        "a1_long_context_4": 0,
+        "a1_long_context_6": 0
+      }
+    }
+  }
+}

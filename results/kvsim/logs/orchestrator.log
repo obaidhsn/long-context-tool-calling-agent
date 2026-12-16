@@ -1,0 +1,331 @@
+[18:30:23] kvsim study: model Qwen/Qwen3-1.7B, ctx 32768, configs ['f16', 'kivi4', 'kivi2', 'q4_0'], seeds [0, 1, 2], tasks ['a1_long_context_1', 'a1_long_context_4', 'a1_long_context_6'], smoke both, resume None
+[18:30:23] downloading the model (once, for both GPUs)
+[18:31:23] lane 1 (GPU1): server ready, method kivi2
+[18:31:29] job kld: ok in 1 min
+[18:31:44] lane 0 (GPU0): server ready, method f16
+[18:31:47] job kivi2_seed0: ok in 0 min
+[18:32:15] job f16_seed0: ok in 1 min
+[18:32:15] smoke: engine vs transformers KLD 0.00002, top-1 100.0%, decode KLD 0.00002, passed True
+[18:32:15] smoke: KLD q8_0 0.0072, top-1 98.7%
+[18:32:15] smoke: KLD q4_0 0.5099, top-1 90.7%
+[18:32:15] smoke: KLD kivi2 0.2063, top-1 93.6%
+[18:32:15] smoke: f16: requests 2, calls 1 (valid 1), turns passed 1/1, aborted None, max context 4731, decode 910 tokens in 30 s
+[18:32:15] smoke: kivi2: requests 3, calls 2 (valid 2), turns passed 1/1, aborted None, max context 6345, decode 573 tokens in 22 s
+[18:32:15] SMOKE TEST PASSED: starting the full run
+[18:32:47] HEARTBEAT t+0h02m phase=full jobs done 0/13
+  lane0/GPU0: KL divergence for 0 min | last: request 2: status 200, prompt 4731 (new 1614, cached 3117), generated 694 in 22 s
+  lane1/GPU1: harness f16 seed 0 for 0 min, sessions 0, requests 1 | last: request 1: status 200, prompt 3117 (new 3117, cached 0), generated 216 in 7 s
+  GPU0 10.1/15 GiB 100%, GPU1 7.0/15 GiB 81%
+[18:33:55] job kld: ok in 2 min
+[18:34:10] lane 0 (GPU0): server ready, method f16
+[18:34:47] HEARTBEAT t+0h04m phase=full jobs done 1/13
+  lane0/GPU0: loading model (method f16) for 0 min | last: request 1: status 200, prompt 3117 (new 3117, cached 0), generated 282 in 10 s
+  lane1/GPU1: harness f16 seed 0 for 2 min, sessions 0, requests 3 | last: request 3: status 200, prompt 5047 (new 316, cached 4731), generated 220 in 7 s
+  GPU0 7.0/15 GiB 82%, GPU1 7.3/15 GiB 98%
+[18:36:47] HEARTBEAT t+0h06m phase=full jobs done 1/13
+  lane0/GPU0: loading model (method f16) for 2 min | last: request 3: status 200, prompt 5156 (new 425, cached 4731), generated 258 in 9 s
+  lane1/GPU1: harness f16 seed 0 for 4 min, sessions 1, requests 8 | last: request 8: status 200, prompt 15486 (new 144, cached 15342), generated 414 in 19 s
+  GPU0 7.2/15 GiB 97%, GPU1 7.7/15 GiB 73%
+[18:38:47] HEARTBEAT t+0h08m phase=full jobs done 1/13
+  lane0/GPU0: loading model (method f16) for 4 min | last: request 8: status 200, prompt 3154 (new 69, cached 3085), generated 265 in 9 s
+  lane1/GPU1: harness f16 seed 0 for 6 min, sessions 1, requests 9 | last: request 9: status 200, prompt 3154 (new 69, cached 3085), generated 243 in 8 s
+  GPU0 7.2/15 GiB 96%, GPU1 7.7/15 GiB 97%
+[18:40:47] HEARTBEAT t+0h10m phase=full jobs done 1/13
+  lane0/GPU0: loading model (method f16) for 6 min | last: request 8: status 200, prompt 3154 (new 69, cached 3085), generated 265 in 9 s
+  lane1/GPU1: harness f16 seed 0 for 8 min, sessions 1, requests 11 | last: request 11: status 200, prompt 11063 (new 3893, cached 7170), generated 237 in 9 s
+  GPU0 7.2/15 GiB 97%, GPU1 7.7/15 GiB 98%
+[18:42:47] HEARTBEAT t+0h12m phase=full jobs done 1/13
+  lane0/GPU0: loading model (method f16) for 8 min | last: request 10: status 200, prompt 10907 (new 3737, cached 7170), generated 230 in 9 s
+  lane1/GPU1: harness f16 seed 0 for 10 min, sessions 1, requests 11 | last: request 11: status 200, prompt 11063 (new 3893, cached 7170), generated 237 in 9 s
+  GPU0 7.6/15 GiB 97%, GPU1 7.7/15 GiB 98%
+[18:44:47] HEARTBEAT t+0h14m phase=full jobs done 1/13
+  lane0/GPU0: loading model (method f16) for 10 min | last: request 12: status 200, prompt 18865 (new 3931, cached 14934), generated 27 in 1 s
+  lane1/GPU1: harness f16 seed 0 for 12 min, sessions 1, requests 15 | last: request 15: status 200, prompt 27018 (new 254, cached 26764), generated 212 in 14 s
+  GPU0 9.3/15 GiB 98%, GPU1 9.5/15 GiB 98%
+[18:46:47] HEARTBEAT t+0h16m phase=full jobs done 1/13
+  lane0/GPU0: loading model (method f16) for 12 min | last: request 12: status 200, prompt 18865 (new 3931, cached 14934), generated 27 in 1 s
+  lane1/GPU1: harness f16 seed 0 for 14 min, sessions 2, requests 21 | last: request 21: status 200, prompt 3302 (new 105, cached 3197), generated 187 in 6 s
+  GPU0 9.3/15 GiB 98%, GPU1 9.5/15 GiB 97%
+[18:48:47] HEARTBEAT t+0h18m phase=full jobs done 1/13
+  lane0/GPU0: loading model (method f16) for 14 min | last: request 12: status 200, prompt 18865 (new 3931, cached 14934), generated 27 in 1 s
+  lane1/GPU1: harness f16 seed 0 for 16 min, sessions 2, requests 21 | last: request 21: status 200, prompt 3302 (new 105, cached 3197), generated 187 in 6 s
+  GPU0 9.3/15 GiB 98%, GPU1 9.5/15 GiB 97%
+[18:50:03] job f16_seed0: ok in 18 min
+[18:50:47] HEARTBEAT t+0h20m phase=full jobs done 2/13
+  lane0/GPU0: loading model (method f16) for 16 min | last: request 15: status 200, prompt 32094 (new 1640, cached 30454), generated 609 in 44 s
+  lane1/GPU1: harness f16 seed 2 for 0 min, sessions 0, requests 3 | last: request 3: status 200, prompt 5184 (new 453, cached 4731), generated 377 in 13 s
+  ETA about 98 min (11 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 99%, GPU1 9.5/15 GiB 100%
+[18:52:47] HEARTBEAT t+0h22m phase=full jobs done 2/13
+  lane0/GPU0: loading model (method f16) for 18 min | last: request 20: status 200, prompt 3309 (new 112, cached 3197), generated 276 in 9 s
+  lane1/GPU1: harness f16 seed 2 for 2 min, sessions 0, requests 3 | last: request 3: status 200, prompt 5184 (new 453, cached 4731), generated 377 in 13 s
+  ETA about 98 min (11 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 97%, GPU1 9.5/15 GiB 98%
+[18:54:47] HEARTBEAT t+0h24m phase=full jobs done 2/13
+  lane0/GPU0: loading model (method f16) for 20 min | last: request 23: status 200, prompt 13087 (new 1612, cached 11475), generated 484 in 21 s
+  lane1/GPU1: harness f16 seed 2 for 4 min, sessions 0, requests 6 | last: request 6: status 200, prompt 15655 (new 1613, cached 14042), generated 211 in 10 s
+  ETA about 98 min (11 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 97%, GPU1 9.5/15 GiB 97%
+[18:55:41] job f16_seed1: ok in 22 min
+[18:56:47] HEARTBEAT t+0h26m phase=full jobs done 3/13
+  lane0/GPU0: harness kivi4 seed 0 for 1 min, sessions 0, requests 3 | last: request 3: status 200, prompt 5229 (new 525, cached 4704), generated 280 in 10 s
+  lane1/GPU1: harness f16 seed 2 for 6 min, sessions 1, requests 9 | last: request 9: status 200, prompt 3154 (new 69, cached 3085), generated 283 in 9 s
+  ETA about 98 min (10 jobs left, 20 min per job)
+  GPU0 10.2/15 GiB 97%, GPU1 9.5/15 GiB 97%
+[18:58:47] HEARTBEAT t+0h28m phase=full jobs done 3/13
+  lane0/GPU0: harness kivi4 seed 0 for 3 min, sessions 0, requests 3 | last: request 3: status 200, prompt 5229 (new 525, cached 4704), generated 280 in 10 s
+  lane1/GPU1: harness f16 seed 2 for 8 min, sessions 1, requests 11 | last: request 11: status 200, prompt 11048 (new 3878, cached 7170), generated 192 in 8 s
+  ETA about 98 min (10 jobs left, 20 min per job)
+  GPU0 10.2/15 GiB 97%, GPU1 9.5/15 GiB 98%
+[19:00:47] HEARTBEAT t+0h30m phase=full jobs done 3/13
+  lane0/GPU0: harness kivi4 seed 0 for 5 min, sessions 0, requests 7 | last: request 7: status 200, prompt 15790 (new 1614, cached 14176), generated 692 in 33 s
+  lane1/GPU1: harness f16 seed 2 for 10 min, sessions 1, requests 11 | last: request 11: status 200, prompt 11048 (new 3878, cached 7170), generated 192 in 8 s
+  ETA about 98 min (10 jobs left, 20 min per job)
+  GPU0 10.2/15 GiB 98%, GPU1 9.5/15 GiB 98%
+[19:02:47] HEARTBEAT t+0h32m phase=full jobs done 3/13
+  lane0/GPU0: harness kivi4 seed 0 for 7 min, sessions 1, requests 9 | last: request 9: status 200, prompt 3154 (new 82, cached 3072), generated 244 in 8 s
+  lane1/GPU1: harness f16 seed 2 for 12 min, sessions 1, requests 15 | last: request 15: status 200, prompt 27342 (new 332, cached 27010), generated 230 in 15 s
+  ETA about 98 min (10 jobs left, 20 min per job)
+  GPU0 10.2/15 GiB 97%, GPU1 9.8/15 GiB 98%
+[19:04:47] HEARTBEAT t+0h34m phase=full jobs done 3/13
+  lane0/GPU0: harness kivi4 seed 0 for 9 min, sessions 1, requests 11 | last: request 11: status 200, prompt 11048 (new 3880, cached 7168), generated 210 in 8 s
+  lane1/GPU1: harness f16 seed 2 for 14 min, sessions 2, requests 21 | last: request 21: status 200, prompt 3326 (new 129, cached 3197), generated 221 in 7 s
+  ETA about 98 min (10 jobs left, 20 min per job)
+  GPU0 10.2/15 GiB 98%, GPU1 9.8/15 GiB 94%
+[19:06:47] HEARTBEAT t+0h36m phase=full jobs done 3/13
+  lane0/GPU0: harness kivi4 seed 0 for 11 min, sessions 1, requests 11 | last: request 11: status 200, prompt 11048 (new 3880, cached 7168), generated 210 in 8 s
+  lane1/GPU1: harness f16 seed 2 for 16 min, sessions 2, requests 21 | last: request 21: status 200, prompt 3326 (new 129, cached 3197), generated 221 in 7 s
+  ETA about 98 min (10 jobs left, 20 min per job)
+  GPU0 10.2/15 GiB 98%, GPU1 9.8/15 GiB 97%
+[19:08:19] job f16_seed2: ok in 18 min
+[19:08:48] HEARTBEAT t+0h38m phase=full jobs done 4/13
+  lane0/GPU0: harness kivi4 seed 0 for 13 min, sessions 1, requests 14 | last: request 14: status 200, prompt 27013 (new 8005, cached 19008), generated 816 in 53 s
+  lane1/GPU1: harness kivi4 seed 1 for 0 min, sessions 0, requests 3 | last: request 3: status 200, prompt 3291 (new 91, cached 3200), generated 220 in 7 s
+  ETA about 86 min (9 jobs left, 19 min per job)
+  GPU0 10.2/15 GiB 98%, GPU1 9.8/15 GiB 97%
+[19:10:48] HEARTBEAT t+0h40m phase=full jobs done 4/13
+  lane0/GPU0: harness kivi4 seed 0 for 15 min, sessions 2, requests 21 | last: request 21: status 200, prompt 3291 (new 123, cached 3168), generated 197 in 7 s
+  lane1/GPU1: harness kivi4 seed 1 for 2 min, sessions 1, requests 8 | last: request 8: status 200, prompt 9297 (new 177, cached 9120), generated 375 in 14 s
+  ETA about 86 min (9 jobs left, 19 min per job)
+  GPU0 10.2/15 GiB 97%, GPU1 9.8/15 GiB 74%
+[19:12:48] HEARTBEAT t+0h42m phase=full jobs done 4/13
+  lane0/GPU0: harness kivi4 seed 0 for 17 min, sessions 2, requests 21 | last: request 21: status 200, prompt 3291 (new 123, cached 3168), generated 197 in 7 s
+  lane1/GPU1: harness kivi4 seed 1 for 4 min, sessions 1, requests 9 | last: request 9: status 200, prompt 3154 (new 82, cached 3072), generated 262 in 9 s
+  ETA about 86 min (9 jobs left, 19 min per job)
+  GPU0 10.2/15 GiB 97%, GPU1 9.8/15 GiB 92%
+[19:14:25] job kivi4_seed0: ok in 19 min
+[19:14:48] HEARTBEAT t+0h44m phase=full jobs done 5/13
+  lane0/GPU0: harness kivi4 seed 2 for 0 min, sessions 0, requests 1 | last: request 1: status 200, prompt 3117 (new 3117, cached 0), generated 125 in 4 s
+  lane1/GPU1: harness kivi4 seed 1 for 6 min, sessions 1, requests 11 | last: request 11: status 200, prompt 10835 (new 3667, cached 7168), generated 167 in 7 s
+  ETA about 76 min (8 jobs left, 19 min per job)
+  GPU0 10.2/15 GiB 81%, GPU1 9.8/15 GiB 97%
+[19:16:48] HEARTBEAT t+0h46m phase=full jobs done 5/13
+  lane0/GPU0: harness kivi4 seed 2 for 2 min, sessions 0, requests 3 | last: request 3: status 200, prompt 5119 (new 415, cached 4704), generated 266 in 9 s
+  lane1/GPU1: harness kivi4 seed 1 for 8 min, sessions 1, requests 11 | last: request 11: status 200, prompt 10835 (new 3667, cached 7168), generated 167 in 7 s
+  ETA about 76 min (8 jobs left, 19 min per job)
+  GPU0 10.2/15 GiB 97%, GPU1 9.8/15 GiB 98%
+[19:18:48] HEARTBEAT t+0h48m phase=full jobs done 5/13
+  lane0/GPU0: harness kivi4 seed 2 for 4 min, sessions 0, requests 6 | last: request 6: status 200, prompt 10369 (new 193, cached 10176), generated 451 in 17 s
+  lane1/GPU1: harness kivi4 seed 1 for 10 min, sessions 1, requests 13 | last: request 13: status 200, prompt 14883 (new 35, cached 14848), generated 106 in 5 s
+  ETA about 76 min (8 jobs left, 19 min per job)
+  GPU0 10.2/15 GiB 92%, GPU1 9.8/15 GiB 97%
+[19:20:48] HEARTBEAT t+0h50m phase=full jobs done 5/13
+  lane0/GPU0: harness kivi4 seed 2 for 6 min, sessions 1, requests 10 | last: request 10: status 200, prompt 3154 (new 82, cached 3072), generated 247 in 8 s
+  lane1/GPU1: harness kivi4 seed 1 for 12 min, sessions 1, requests 13 | last: request 13: status 200, prompt 14883 (new 35, cached 14848), generated 106 in 5 s
+  ETA about 76 min (8 jobs left, 19 min per job)
+  GPU0 10.2/15 GiB 97%, GPU1 9.8/15 GiB 98%
+[19:22:48] HEARTBEAT t+0h52m phase=full jobs done 5/13
+  lane0/GPU0: harness kivi4 seed 2 for 8 min, sessions 1, requests 12 | last: request 12: status 200, prompt 10246 (new 3078, cached 7168), generated 331 in 13 s
+  lane1/GPU1: harness kivi4 seed 1 for 14 min, sessions 1, requests 17 | last: request 17: status 200, prompt 28700 (new 348, cached 28352), generated 285 in 19 s
+  ETA about 76 min (8 jobs left, 19 min per job)
+  GPU0 10.2/15 GiB 98%, GPU1 9.8/15 GiB 98%
+[19:24:48] HEARTBEAT t+0h54m phase=full jobs done 5/13
+  lane0/GPU0: harness kivi4 seed 2 for 10 min, sessions 1, requests 12 | last: request 12: status 200, prompt 10246 (new 3078, cached 7168), generated 331 in 13 s
+  lane1/GPU1: harness kivi4 seed 1 for 16 min, sessions 2, requests 21 | last: request 21: status 200, prompt 3332 (new 164, cached 3168), generated 186 in 6 s
+  ETA about 76 min (8 jobs left, 19 min per job)
+  GPU0 10.2/15 GiB 98%, GPU1 9.8/15 GiB 97%
+[19:25:47] job kivi4_seed1: ok in 17 min
+[19:26:48] HEARTBEAT t+0h56m phase=full jobs done 6/13
+  lane0/GPU0: harness kivi4 seed 2 for 12 min, sessions 1, requests 16 | last: request 16: status 200, prompt 22611 (new 307, cached 22304), generated 182 in 10 s
+  lane1/GPU1: harness kivi2 seed 0 for 1 min, sessions 0, requests 4 | last: request 4: status 200, prompt 6647 (new 311, cached 6336), generated 365 in 12 s
+  ETA about 66 min (7 jobs left, 19 min per job)
+  GPU0 10.2/15 GiB 98%, GPU1 9.8/15 GiB 97%
+[19:28:48] HEARTBEAT t+0h58m phase=full jobs done 6/13
+  lane0/GPU0: harness kivi4 seed 2 for 14 min, sessions 2, requests 22 | last: request 22: status 200, prompt 3304 (new 136, cached 3168), generated 265 in 9 s
+  lane1/GPU1: harness kivi2 seed 0 for 3 min, sessions 0, requests 4 | last: request 4: status 200, prompt 6647 (new 311, cached 6336), generated 365 in 12 s
+  ETA about 66 min (7 jobs left, 19 min per job)
+  GPU0 10.2/15 GiB 93%, GPU1 9.8/15 GiB 97%
+[19:30:48] HEARTBEAT t+1h00m phase=full jobs done 6/13
+  lane0/GPU0: harness kivi4 seed 2 for 16 min, sessions 2, requests 25 | last: request 25: status 200, prompt 12278 (new 1622, cached 10656), generated 944 in 40 s
+  lane1/GPU1: harness kivi2 seed 0 for 5 min, sessions 1, requests 12 | last: request 12: status 200, prompt 7242 (new 31, cached 7211), generated 278 in 10 s
+  ETA about 66 min (7 jobs left, 19 min per job)
+  GPU0 10.2/15 GiB 98%, GPU1 9.8/15 GiB 94%
+[19:31:15] job kivi4_seed2: ok in 17 min
+[19:32:48] HEARTBEAT t+1h02m phase=full jobs done 7/13
+  lane0/GPU0: harness kivi2 seed 1 for 1 min, sessions 0, requests 4 | last: request 4: status 200, prompt 6903 (new 567, cached 6336), generated 597 in 20 s
+  lane1/GPU1: harness kivi2 seed 0 for 7 min, sessions 1, requests 15 | last: request 15: status 200, prompt 7374 (new 78, cached 7296), generated 496 in 17 s
+  ETA about 55 min (6 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 95%, GPU1 9.8/15 GiB 97%
+[19:34:48] HEARTBEAT t+1h04m phase=full jobs done 7/13
+  lane0/GPU0: harness kivi2 seed 1 for 3 min, sessions 0, requests 4 | last: request 4: status 200, prompt 6903 (new 567, cached 6336), generated 597 in 20 s
+  lane1/GPU1: harness kivi2 seed 0 for 9 min, sessions 1, requests 18 | last: request 18: status 200, prompt 23178 (new 7979, cached 15199), generated 25 in 1 s
+  ETA about 55 min (6 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 98%, GPU1 9.8/15 GiB 98%
+[19:36:48] HEARTBEAT t+1h06m phase=full jobs done 7/13
+  lane0/GPU0: harness kivi2 seed 1 for 5 min, sessions 1, requests 12 | last: request 12: status 200, prompt 11237 (new 4037, cached 7200), generated 26 in 1 s
+  lane1/GPU1: harness kivi2 seed 0 for 11 min, sessions 2, requests 25 | last: request 25: status 200, prompt 3295 (new 98, cached 3197), generated 475 in 16 s
+  ETA about 55 min (6 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 97%, GPU1 9.8/15 GiB 97%
+[19:38:28] job kivi2_seed0: ok in 13 min
+[19:38:48] HEARTBEAT t+1h08m phase=full jobs done 8/13
+  lane0/GPU0: harness kivi2 seed 1 for 7 min, sessions 1, requests 12 | last: request 12: status 200, prompt 11237 (new 4037, cached 7200), generated 26 in 1 s
+  lane1/GPU1: harness kivi2 seed 2 for 0 min, sessions 0, requests 0 | last: request 30: status 200, prompt 10934 (new 86, cached 10848), generated 430 in 17 s
+  ETA about 44 min (5 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 98%, GPU1 9.8/15 GiB 73%
+[19:40:48] HEARTBEAT t+1h10m phase=full jobs done 8/13
+  lane0/GPU0: harness kivi2 seed 1 for 9 min, sessions 1, requests 16 | last: request 16: status 200, prompt 23068 (new 21, cached 23047), generated 27 in 2 s
+  lane1/GPU1: harness kivi2 seed 2 for 2 min, sessions 0, requests 4 | last: request 4: status 200, prompt 6739 (new 403, cached 6336), generated 719 in 24 s
+  ETA about 44 min (5 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 98%, GPU1 9.8/15 GiB 94%
+[19:42:48] HEARTBEAT t+1h12m phase=full jobs done 8/13
+  lane0/GPU0: harness kivi2 seed 1 for 11 min, sessions 2, requests 20 | last: request 20: status 200, prompt 3341 (new 173, cached 3168), generated 213 in 7 s
+  lane1/GPU1: harness kivi2 seed 2 for 4 min, sessions 0, requests 5 | last: request 5: status 200, prompt 11788 (new 5068, cached 6720), generated 4096 in 181 s
+  ETA about 44 min (5 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 92%, GPU1 9.8/15 GiB 98%
+[19:44:48] HEARTBEAT t+1h14m phase=full jobs done 8/13
+  lane0/GPU0: harness kivi2 seed 1 for 13 min, sessions 2, requests 23 | last: request 23: status 200, prompt 11197 (new 1629, cached 9568), generated 750 in 30 s
+  lane1/GPU1: harness kivi2 seed 2 for 6 min, sessions 1, requests 14 | last: request 14: status 200, prompt 7211 (new 41, cached 7170), generated 436 in 15 s
+  ETA about 44 min (5 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 97%, GPU1 9.8/15 GiB 100%
+[19:45:09] job kivi2_seed1: ok in 14 min
+[19:46:48] HEARTBEAT t+1h16m phase=full jobs done 9/13
+  lane0/GPU0: harness q4_0 seed 0 for 1 min, sessions 1, requests 4 | last: request 4: status 200, prompt 3327 (new 87, cached 3240), generated 34 in 2 s
+  lane1/GPU1: harness kivi2 seed 2 for 8 min, sessions 1, requests 15 | last: request 15: status 200, prompt 11263 (new 4063, cached 7200), generated 21 in 1 s
+  ETA about 34 min (4 jobs left, 17 min per job)
+  GPU0 10.2/15 GiB 57%, GPU1 9.8/15 GiB 98%
+[19:48:48] HEARTBEAT t+1h18m phase=full jobs done 9/13
+  lane0/GPU0: harness q4_0 seed 0 for 3 min, sessions 1, requests 4 | last: request 4: status 200, prompt 3327 (new 87, cached 3240), generated 34 in 2 s
+  lane1/GPU1: harness kivi2 seed 2 for 10 min, sessions 1, requests 19 | last: request 19: status 200, prompt 19564 (new 140, cached 19424), generated 306 in 16 s
+  ETA about 34 min (4 jobs left, 17 min per job)
+  GPU0 10.2/15 GiB 60%, GPU1 9.8/15 GiB 100%
+[19:50:48] HEARTBEAT t+1h20m phase=full jobs done 9/13
+  lane0/GPU0: harness q4_0 seed 0 for 5 min, sessions 1, requests 5 | last: request 5: status 200, prompt 3154 (new 69, cached 3085), generated 4096 in 211 s
+  lane1/GPU1: harness kivi2 seed 2 for 12 min, sessions 1, requests 23 | last: request 23: status 200, prompt 30194 (new 1010, cached 29184), generated 361 in 25 s
+  ETA about 34 min (4 jobs left, 17 min per job)
+  GPU0 10.2/15 GiB 68%, GPU1 10.0/15 GiB 98%
+[19:52:49] HEARTBEAT t+1h22m phase=full jobs done 9/13
+  lane0/GPU0: harness q4_0 seed 0 for 7 min, sessions 1, requests 6 | last: request 6: status 200, prompt 6959 (new 3805, cached 3154), generated 4096 in 211 s
+  lane1/GPU1: harness kivi2 seed 2 for 14 min, sessions 2, requests 27 | last: request 27: status 200, prompt 3316 (new 148, cached 3168), generated 367 in 13 s
+  ETA about 34 min (4 jobs left, 17 min per job)
+  GPU0 10.2/15 GiB 72%, GPU1 10.0/15 GiB 88%
+[19:54:49] HEARTBEAT t+1h24m phase=full jobs done 9/13
+  lane0/GPU0: harness q4_0 seed 0 for 9 min, sessions 1, requests 6 | last: request 6: status 200, prompt 6959 (new 3805, cached 3154), generated 4096 in 211 s
+  lane1/GPU1: harness kivi2 seed 2 for 16 min, sessions 2, requests 29 | last: request 29: status 200, prompt 12472 (new 4120, cached 8352), generated 30 in 1 s
+  ETA about 34 min (4 jobs left, 17 min per job)
+  GPU0 10.2/15 GiB 80%, GPU1 10.0/15 GiB 98%
+[19:55:01] job kivi2_seed2: ok in 17 min
+[19:56:49] HEARTBEAT t+1h26m phase=full jobs done 10/13
+  lane0/GPU0: harness q4_0 seed 0 for 11 min, sessions 2, requests 9 | last: request 9: status 200, prompt 15097 (new 30, cached 15067), generated 6 in 0 s
+  lane1/GPU1: harness q4_0 seed 1 for 1 min, sessions 0, requests 0 | last: request 31: status 200, prompt 14440 (new 360, cached 14080), generated 28 in 1 s
+  ETA about 26 min (3 jobs left, 17 min per job)
+  GPU0 10.2/15 GiB 51%, GPU1 10.0/15 GiB 58%
+[19:58:49] HEARTBEAT t+1h28m phase=full jobs done 10/13
+  lane0/GPU0: harness q4_0 seed 0 for 13 min, sessions 2, requests 9 | last: request 9: status 200, prompt 15097 (new 30, cached 15067), generated 6 in 0 s
+  lane1/GPU1: harness q4_0 seed 1 for 3 min, sessions 0, requests 1 | last: request 1: status 200, prompt 3117 (new 3117, cached 0), generated 4096 in 211 s
+  ETA about 26 min (3 jobs left, 17 min per job)
+  GPU0 10.2/15 GiB 62%, GPU1 10.0/15 GiB 61%
+[20:00:49] HEARTBEAT t+1h30m phase=full jobs done 10/13
+  lane0/GPU0: harness q4_0 seed 0 for 15 min, sessions 2, requests 10 | last: request 10: status 200, prompt 3124 (new 39, cached 3085), generated 4096 in 209 s
+  lane1/GPU1: harness q4_0 seed 1 for 5 min, sessions 0, requests 1 | last: request 1: status 200, prompt 3117 (new 3117, cached 0), generated 4096 in 211 s
+  ETA about 26 min (3 jobs left, 17 min per job)
+  GPU0 10.2/15 GiB 63%, GPU1 10.0/15 GiB 73%
+[20:02:49] HEARTBEAT t+1h32m phase=full jobs done 10/13
+  lane0/GPU0: harness q4_0 seed 0 for 17 min, sessions 2, requests 10 | last: request 10: status 200, prompt 3124 (new 39, cached 3085), generated 4096 in 209 s
+  lane1/GPU1: harness q4_0 seed 1 for 7 min, sessions 0, requests 2 | last: request 2: status 200, prompt 6944 (new 3827, cached 3117), generated 4096 in 211 s
+  ETA about 26 min (3 jobs left, 17 min per job)
+  GPU0 10.2/15 GiB 73%, GPU1 10.0/15 GiB 75%
+[20:04:49] HEARTBEAT t+1h34m phase=full jobs done 10/13
+  lane0/GPU0: harness q4_0 seed 0 for 19 min, sessions 2, requests 11 | last: request 11: status 200, prompt 6946 (new 3822, cached 3124), generated 4096 in 212 s
+  lane1/GPU1: harness q4_0 seed 1 for 9 min, sessions 0, requests 2 | last: request 2: status 200, prompt 6944 (new 3827, cached 3117), generated 4096 in 211 s
+  ETA about 26 min (3 jobs left, 17 min per job)
+  GPU0 10.2/15 GiB 78%, GPU1 10.0/15 GiB 87%
+[20:06:49] HEARTBEAT t+1h36m phase=full jobs done 10/13
+  lane0/GPU0: harness q4_0 seed 0 for 21 min, sessions 2, requests 11 | last: request 11: status 200, prompt 6946 (new 3822, cached 3124), generated 4096 in 212 s
+  lane1/GPU1: harness q4_0 seed 1 for 11 min, sessions 1, requests 4 | last: request 4: status 200, prompt 14748 (new 3682, cached 11066), generated 14 in 1 s
+  ETA about 26 min (3 jobs left, 17 min per job)
+  GPU0 10.2/15 GiB 79%, GPU1 10.0/15 GiB 53%
+[20:06:55] job q4_0_seed0: ok in 22 min
+[20:08:49] HEARTBEAT t+1h38m phase=full jobs done 11/13
+  lane0/GPU0: harness q4_0 seed 2 for 1 min, sessions 0, requests 3 | last: request 3: status 200, prompt 3321 (new 143, cached 3178), generated 167 in 9 s
+  lane1/GPU1: harness q4_0 seed 1 for 13 min, sessions 1, requests 4 | last: request 4: status 200, prompt 14748 (new 3682, cached 11066), generated 14 in 1 s
+  ETA about 18 min (2 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 59%, GPU1 10.0/15 GiB 63%
+[20:10:49] HEARTBEAT t+1h40m phase=full jobs done 11/13
+  lane0/GPU0: harness q4_0 seed 2 for 3 min, sessions 1, requests 5 | last: request 5: status 200, prompt 3154 (new 69, cached 3085), generated 46 in 2 s
+  lane1/GPU1: harness q4_0 seed 1 for 15 min, sessions 1, requests 5 | last: request 5: status 200, prompt 3154 (new 69, cached 3085), generated 4096 in 210 s
+  ETA about 18 min (2 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 51%, GPU1 10.0/15 GiB 68%
+[20:12:49] HEARTBEAT t+1h42m phase=full jobs done 11/13
+  lane0/GPU0: harness q4_0 seed 2 for 5 min, sessions 1, requests 5 | last: request 5: status 200, prompt 3154 (new 69, cached 3085), generated 46 in 2 s
+  lane1/GPU1: harness q4_0 seed 1 for 17 min, sessions 1, requests 6 | last: request 6: status 200, prompt 6917 (new 3763, cached 3154), generated 4096 in 212 s
+  ETA about 18 min (2 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 57%, GPU1 10.0/15 GiB 78%
+[20:14:49] HEARTBEAT t+1h44m phase=full jobs done 11/13
+  lane0/GPU0: harness q4_0 seed 2 for 7 min, sessions 1, requests 6 | last: request 6: status 200, prompt 3207 (new 53, cached 3154), generated 4096 in 212 s
+  lane1/GPU1: harness q4_0 seed 1 for 19 min, sessions 1, requests 6 | last: request 6: status 200, prompt 6917 (new 3763, cached 3154), generated 4096 in 212 s
+  ETA about 18 min (2 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 64%, GPU1 10.0/15 GiB 92%
+[20:16:49] HEARTBEAT t+1h46m phase=full jobs done 11/13
+  lane0/GPU0: harness q4_0 seed 2 for 9 min, sessions 1, requests 6 | last: request 6: status 200, prompt 3207 (new 53, cached 3154), generated 4096 in 212 s
+  lane1/GPU1: harness q4_0 seed 1 for 21 min, sessions 1, requests 7 | last: request 7: status 200, prompt 11034 (new 22, cached 11012), generated 4096 in 213 s
+  ETA about 18 min (2 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 71%, GPU1 10.0/15 GiB 93%
+[20:18:49] HEARTBEAT t+1h48m phase=full jobs done 11/13
+  lane0/GPU0: harness q4_0 seed 2 for 11 min, sessions 1, requests 7 | last: request 7: status 200, prompt 7313 (new 4106, cached 3207), generated 4096 in 215 s
+  lane1/GPU1: harness q4_0 seed 1 for 23 min, sessions 1, requests 7 | last: request 7: status 200, prompt 11034 (new 22, cached 11012), generated 4096 in 213 s
+  ETA about 18 min (2 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 77%, GPU1 10.0/15 GiB 93%
+[20:20:49] HEARTBEAT t+1h50m phase=full jobs done 11/13
+  lane0/GPU0: harness q4_0 seed 2 for 13 min, sessions 1, requests 7 | last: request 7: status 200, prompt 7313 (new 4106, cached 3207), generated 4096 in 215 s
+  lane1/GPU1: harness q4_0 seed 1 for 25 min, sessions 2, requests 9 | last: request 9: status 200, prompt 19280 (new 31, cached 19249), generated 679 in 38 s
+  ETA about 18 min (2 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 82%, GPU1 10.0/15 GiB 50%
+[20:20:59] job q4_0_seed1: ok in 26 min
+[20:22:49] HEARTBEAT t+1h52m phase=full jobs done 12/13
+  lane0/GPU0: harness q4_0 seed 2 for 15 min, sessions 1, requests 8 | last: request 8: status 200, prompt 11432 (new 4119, cached 7313), generated 4096 in 217 s
+  lane1/GPU1: finished for 1 min | last: request 13: status 200, prompt 3723 (new 26, cached 3697), generated 1 in 0 s
+  ETA about 9 min (1 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 96%, GPU1 0.0/15 GiB 0%
+[20:24:49] HEARTBEAT t+1h54m phase=full jobs done 12/13
+  lane0/GPU0: harness q4_0 seed 2 for 17 min, sessions 1, requests 8 | last: request 8: status 200, prompt 11432 (new 4119, cached 7313), generated 4096 in 217 s
+  lane1/GPU1: finished for 3 min | last: request 13: status 200, prompt 3723 (new 26, cached 3697), generated 1 in 0 s
+  ETA about 9 min (1 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 98%, GPU1 0.0/15 GiB 0%
+[20:26:49] HEARTBEAT t+1h56m phase=full jobs done 12/13
+  lane0/GPU0: harness q4_0 seed 2 for 19 min, sessions 2, requests 9 | last: request 9: status 200, prompt 15549 (new 4117, cached 11432), generated 4096 in 216 s
+  lane1/GPU1: finished for 5 min | last: request 13: status 200, prompt 3723 (new 26, cached 3697), generated 1 in 0 s
+  ETA about 9 min (1 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 58%, GPU1 0.0/15 GiB 0%
+[20:28:49] HEARTBEAT t+1h58m phase=full jobs done 12/13
+  lane0/GPU0: harness q4_0 seed 2 for 21 min, sessions 2, requests 10 | last: request 10: status 200, prompt 3124 (new 39, cached 3085), generated 4096 in 208 s
+  lane1/GPU1: finished for 7 min | last: request 13: status 200, prompt 3723 (new 26, cached 3697), generated 1 in 0 s
+  ETA about 9 min (1 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 64%, GPU1 0.0/15 GiB 0%
+[20:30:49] HEARTBEAT t+2h00m phase=full jobs done 12/13
+  lane0/GPU0: harness q4_0 seed 2 for 23 min, sessions 2, requests 10 | last: request 10: status 200, prompt 3124 (new 39, cached 3085), generated 4096 in 208 s
+  lane1/GPU1: finished for 9 min | last: request 13: status 200, prompt 3723 (new 26, cached 3697), generated 1 in 0 s
+  ETA about 9 min (1 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 73%, GPU1 0.0/15 GiB 0%
+[20:32:49] HEARTBEAT t+2h02m phase=full jobs done 12/13
+  lane0/GPU0: harness q4_0 seed 2 for 25 min, sessions 2, requests 11 | last: request 11: status 200, prompt 7211 (new 4087, cached 3124), generated 4096 in 212 s
+  lane1/GPU1: finished for 11 min | last: request 13: status 200, prompt 3723 (new 26, cached 3697), generated 1 in 0 s
+  ETA about 9 min (1 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 77%, GPU1 0.0/15 GiB 0%
+[20:34:49] HEARTBEAT t+2h04m phase=full jobs done 12/13
+  lane0/GPU0: harness q4_0 seed 2 for 27 min, sessions 2, requests 11 | last: request 11: status 200, prompt 7211 (new 4087, cached 3124), generated 4096 in 212 s
+  lane1/GPU1: finished for 13 min | last: request 13: status 200, prompt 3723 (new 26, cached 3697), generated 1 in 0 s
+  ETA about 9 min (1 jobs left, 18 min per job)
+  GPU0 10.2/15 GiB 89%, GPU1 0.0/15 GiB 0%
+[20:35:53] job q4_0_seed2: ok in 29 min
+[20:35:53] summary exit 0: /kaggle/working/kvsim_out/full/SUMMARY.md
+[20:35:53] done in 2h05m: 13 jobs ok, 0 failed [], 0 skipped []

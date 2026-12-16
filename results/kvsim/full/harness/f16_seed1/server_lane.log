@@ -1,0 +1,40 @@
+
+===== start 18:31:29 method f16
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:01<05:50,  1.13s/it]Loading weights:  44%|████▎     | 136/311 [00:01<00:01, 146.87it/s]Loading weights:  63%|██████▎   | 197/311 [00:01<00:00, 164.52it/s]Loading weights:  77%|███████▋  | 239/311 [00:01<00:00, 173.72it/s]Loading weights:  88%|████████▊ | 273/311 [00:01<00:00, 180.09it/s]Loading weights:  97%|█████████▋| 302/311 [00:02<00:00, 182.64it/s]Loading weights: 100%|██████████| 311/311 [00:02<00:00, 148.73it/s]
+model loaded in 6 s, KV buffers 3.50 GiB for 32768 tokens
+kvsim server ready on port 8301, method f16
+[18:31:52] request 1: status 200, prompt 3117 (new 3117, cached 0), generated 216 in 7 s
+[18:32:15] request 2: status 200, prompt 4731 (new 1614, cached 3117), generated 694 in 22 s
+
+===== start 18:33:55 method f16
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:01<06:09,  1.19s/it]Loading weights:  44%|████▍     | 138/311 [00:01<00:01, 147.23it/s]Loading weights:  70%|███████   | 218/311 [00:01<00:00, 166.86it/s]Loading weights:  87%|████████▋ | 271/311 [00:01<00:00, 175.26it/s]Loading weights: 100%|██████████| 311/311 [00:02<00:00, 192.81it/s]Loading weights: 100%|██████████| 311/311 [00:02<00:00, 147.71it/s]
+model loaded in 6 s, KV buffers 3.50 GiB for 32768 tokens
+kvsim server ready on port 8301, method f16
+[18:34:21] request 1: status 200, prompt 3117 (new 3117, cached 0), generated 282 in 10 s
+[18:34:49] request 2: status 200, prompt 4731 (new 1614, cached 3117), generated 834 in 28 s
+[18:34:58] request 3: status 200, prompt 5156 (new 425, cached 4731), generated 258 in 9 s
+[18:37:47] request 4: status 200, prompt 10195 (new 5039, cached 5156), generated 4096 in 167 s
+[18:37:57] request 5: status 200, prompt 10223 (new 28, cached 10195), generated 277 in 10 s
+[18:38:13] request 6: status 200, prompt 10343 (new 120, cached 10223), generated 397 in 15 s
+[18:38:25] request 7: status 200, prompt 10487 (new 144, cached 10343), generated 329 in 13 s
+[18:38:34] request 8: status 200, prompt 3154 (new 69, cached 3085), generated 265 in 9 s
+[18:41:04] request 9: status 200, prompt 7170 (new 4016, cached 3154), generated 4096 in 148 s
+[18:41:15] request 10: status 200, prompt 10907 (new 3737, cached 7170), generated 230 in 9 s
+[18:44:35] request 11: status 200, prompt 14934 (new 4027, cached 10907), generated 4096 in 198 s
+[18:44:39] request 12: status 200, prompt 18865 (new 3931, cached 14934), generated 27 in 1 s
+[18:49:20] request 13: status 200, prompt 26844 (new 7979, cached 18865), generated 4096 in 274 s
+[18:49:36] request 14: status 200, prompt 30454 (new 3610, cached 26844), generated 176 in 12 s
+[18:50:22] request 15: status 200, prompt 32094 (new 1640, cached 30454), generated 609 in 44 s
+[18:50:50] request 16: status 200, prompt 32288 (new 194, cached 32094), generated 377 in 27 s
+[18:51:13] request 17: status 200, prompt 32385 (new 97, cached 32288), generated 316 in 23 s
+[18:51:17] request 18: status 200, prompt 3124 (new 39, cached 3085), generated 119 in 4 s
+[18:51:25] request 19: status 200, prompt 3197 (new 73, cached 3124), generated 261 in 9 s
+[18:51:34] request 20: status 200, prompt 3309 (new 112, cached 3197), generated 276 in 9 s
+[18:53:43] request 21: status 200, prompt 8348 (new 5039, cached 3309), generated 3408 in 127 s
+[18:53:55] request 22: status 200, prompt 11475 (new 3127, cached 8348), generated 256 in 10 s
+[18:54:17] request 23: status 200, prompt 13087 (new 1612, cached 11475), generated 484 in 21 s
+[18:55:10] request 24: status 200, prompt 13326 (new 239, cached 13087), generated 1226 in 53 s
+[18:55:30] request 25: status 200, prompt 13373 (new 47, cached 13326), generated 472 in 20 s
+[18:55:41] request 26: status 200, prompt 13430 (new 57, cached 13373), generated 243 in 10 s

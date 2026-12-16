@@ -1,0 +1,8 @@
+
+===== start 18:31:29 method f16
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:01<05:50,  1.13s/it]Loading weights:  44%|████▎     | 136/311 [00:01<00:01, 146.87it/s]Loading weights:  63%|██████▎   | 197/311 [00:01<00:00, 164.52it/s]Loading weights:  77%|███████▋  | 239/311 [00:01<00:00, 173.72it/s]Loading weights:  88%|████████▊ | 273/311 [00:01<00:00, 180.09it/s]Loading weights:  97%|█████████▋| 302/311 [00:02<00:00, 182.64it/s]Loading weights: 100%|██████████| 311/311 [00:02<00:00, 148.73it/s]
+model loaded in 6 s, KV buffers 3.50 GiB for 32768 tokens
+kvsim server ready on port 8301, method f16
+[18:31:52] request 1: status 200, prompt 3117 (new 3117, cached 0), generated 216 in 7 s
+[18:32:15] request 2: status 200, prompt 4731 (new 1614, cached 3117), generated 694 in 22 s

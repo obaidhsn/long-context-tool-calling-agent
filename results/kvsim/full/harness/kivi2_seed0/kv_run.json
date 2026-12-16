@@ -1,0 +1,31 @@
+{
+  "method": "kivi2",
+  "seed": 0,
+  "tasks": [
+    "a1_long_context_1",
+    "a1_long_context_4",
+    "a1_long_context_6"
+  ],
+  "ctx": 32768,
+  "minutes": 12.7,
+  "attempts": 1,
+  "earlier_failures": [],
+  "server": {
+    "engine": "kvsim (transformers weights, own attention)",
+    "model": "Qwen/Qwen3-1.7B",
+    "n_ctx": 32768,
+    "kv_method": "kivi2",
+    "kv_label": "KIVI 2-bit, 128-token residual",
+    "kv_residual": 128,
+    "dtype": "torch.float16",
+    "default_generation_settings": {
+      "n_ctx": 32768
+    },
+    "requests": 30,
+    "prefill_tokens": 48300,
+    "cached_tokens": 290225,
+    "errors": 0,
+    "peak_allocated_gib": 6.988,
+    "kv_buffer_gib": 3.5
+  }
+}

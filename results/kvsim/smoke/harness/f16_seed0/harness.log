@@ -1,0 +1,16 @@
+2026-12-15 18:31:44,337 INFO    harness | logging_ready level=INFO file_enabled=True
+2026-12-15 18:31:44,345 INFO    harness.bfcl_env | bfcl_tasks_loaded count=200
+2026-12-15 18:31:44,392 INFO    harness.pi_monitor | monitor_start on_pi=False pid=None period=1.0
+2026-12-15 18:31:44,392 INFO    harness.runner | session_start task=a1_long_context_1 turns=4 cache=True
+2026-12-15 18:31:44,395 INFO    harness.runner | turn_start task=a1_long_context_1 turn=1/1
+2026-12-15 18:31:44,395 INFO    harness.runner | request_start task=a1_long_context_1 turn=0 step=0 messages=1
+2026-12-15 18:31:52,747 INFO    harness.runner | request_finish task=a1_long_context_1 turn=0 step=0 wall_ms=8351.7 prompt=3117 cached=0 prefill_ms=1043.19 decode_ms=7276.28 tool_calls=1
+2026-12-15 18:31:52,747 INFO    harness.runner | tool_start task=a1_long_context_1 turn=0 step=0 name=get_order_details valid=True
+2026-12-15 18:31:52,747 INFO    harness.runner | tool_finish task=a1_long_context_1 turn=0 step=0 name=get_order_details elapsed_ms=0.1 result_chars=7351 shown_chars=7351
+2026-12-15 18:31:52,747 INFO    harness.runner | request_start task=a1_long_context_1 turn=0 step=1 messages=3
+2026-12-15 18:32:15,656 INFO    harness.runner | request_finish task=a1_long_context_1 turn=0 step=1 wall_ms=22907.8 prompt=4731 cached=3117 prefill_ms=449.04 decode_ms=22440.93 tool_calls=0
+2026-12-15 18:32:15,656 INFO    harness.runner | turn_finish task=a1_long_context_1 turn=0 passed=True reason=None wall_ms=31261.2
+2026-12-15 18:32:15,656 INFO    harness.runner | session_finish task=a1_long_context_1 success=False requests=2 wall_ms=31261.4
+2026-12-15 18:32:15,656 INFO    harness.pi_monitor | monitor_stop samples=32
+2026-12-15 18:32:15,659 INFO    harness.official_score | score_finish task=a1_long_context_1 official=False turns_passed=1/1 calls_matched=1/1 wrong_args=0 missed=0 extra=0 harness=False agree=True
+2026-12-15 18:32:15,660 INFO    harness.official_score | bfcl_scores sessions=1 session_success=0.0 per_turn_accuracy=1.0 calls_matched=1/1 wrong_args=0 missed=0 extra=0 call_recall=1.0 call_precision=1.0 disagreements=0
