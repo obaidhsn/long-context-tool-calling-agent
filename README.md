@@ -162,18 +162,27 @@ Weight and KV-cache quantization run as one Kaggle job on branch `feature/quanti
 [quant/README.md](quant/README.md) (formats, own-trace vs generic importance matrix, mixed precision,
 KV-cache types, harness scores, and the Pi hand-off with `quant/pi_quant_bench.sh`).
 
-## Final status (10 Dec 2026)
+## Final status (16 Dec 2026)
 
-Final setup on the Pi: Qwen3-1.7B Q4_K_M + traces imatrix, llama.cpp `-t 2 -tb 4 -fa off`, prompt caching, tool-output filter.
+**Final stack:** Qwen3-4B, Q4_K_M weights with an importance matrix from our own traces, llama.cpp `efbf6e80a`
+(`-t 2 -tb 4 -fa off`), prompt caching, and the tool-output filter (Task 7). Evaluation runs use a 16k context;
+the demo uses 8k (same speed, about 1.1 GB less memory; 4B sessions peak at 6,761 tokens).
 
 | What | Result | Where |
 |---|---|---|
-| Tool-output filter (Task 7), Q8_0, 4 tasks | 106.5 → 43.1 min (2.47×), same turns passed | `results/compare_filter_pi.md` |
-| Q8_0 → Q4_K_M + imatrix, both filtered, 4 tasks | 43.1 → 22.6 min (1.9×), same turns passed | `results/compare_q8_vs_imatrix_filter_pi.md` |
-| Final setup, 18 test tasks, seed 0 | 48/76 turns (63.2%), 5/18 sessions, 3.2 h, max context 6,359 tokens | `results/final_config_pi.md` |
-| Live demo (Task 8) | task 100, 2/2 turns, about 7 min | `docs/task8_demo.md`, `results/demo/demo_player.html` |
+| Accuracy, 18 test tasks, GPU, 3 seeds | 82.9% ± 1.3% per turn, 30/54 sessions | `results/gpu_4b_q4_k_m_traces_fa0_cache_think_18_tasks_filt_seed*` |
+| Same, on the Pi, seed 0 | 84.2% per turn, 11/18 sessions, 8.2 h, peak RSS 7.4 GB | `results/pi_qwen3_4b_q4_k_m_traces_fa0_t2_cache_think_*_filt` |
+| Whole lineage, baseline (BF16 1.7B) to final, with Pareto plots | 4 Pi tasks: 1,752 → 63 min; energy 199 → 7.6 kJ per session; accuracy 58.0% → 82.9% | `docs/lineage.md` |
+| Live demo (Task 8), task outside every split | `a1_demo_1`: 3/3 turns, ~15 min, 96% of prompt tokens from cache | `docs/pi_final_checks.md`, `results/demo/demo_player.html` |
+| Template renders earlier turns identically (Task 4) | 704/704 request pairs reused the whole previous prompt | `scripts/check_cache_prefix.py` |
+| Thread setting | prefill 4 threads 1.9× faster; generation 2 threads faster | `results/bench_4b_q4km_traces_threads.txt` |
 
-Still to run (GPU, 3 seeds each): the final setup (`MODEL=<q4_k_m-traces.gguf> TAG=q4_k_m_traces bash scripts/gpu_filter_seeds.sh`), FP16 with the filter (`bash scripts/gpu_filter_seeds.sh`), and teacher forcing seed 2. Compare with `python3 -m harness.compare_runs`.
+Tried and not adopted (each in `docs/lineage.md`):
+- Q3_K_M on 4B: smaller, but slower on the Pi and less accurate (Pi, 15 tasks).
+- Task 6 depth pruning: even 2 of 36 layers costs about 8 points (Kaggle sweep); light repair pending.
+- KIVI KV-cache quantization (simulated, PR #44): 68% less KV memory than FP16, but no llama.cpp kernels and lower long-task accuracy.
+- LoRA on the model's own answers: no gain beyond seed spread (PR #46).
+- 1.7B Q4_K_M + imatrix + filter (the setup before 4B): 60.5% ± 2.3%, 3.2 h for 18 tasks on the Pi (`results/final_config_pi.md`).
 
 ## Context management (Task 7)
 
