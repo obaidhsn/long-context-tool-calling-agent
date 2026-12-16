@@ -1,0 +1,43 @@
+{
+  "model": "/tmp/lora_work/models/Qwen3-4B",
+  "data": "/kaggle/working/lora_out/data/lora_qwen3-4b",
+  "out": "/kaggle/working/lora_out/runs/qwen3-4b-lora-r16",
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "lr": 0.0001,
+  "epochs": 2.0,
+  "grad_accum": 8,
+  "warmup_ratio": 0.05,
+  "max_len": 8192,
+  "eval_every": 25,
+  "attn": "sdpa",
+  "dtype": "auto",
+  "seed": 0,
+  "dry_run": false,
+  "compute_dtype": "fp16",
+  "train_stats": {
+    "examples": 571,
+    "skipped_too_long": 0,
+    "tokens": 2455770,
+    "target_tokens": 204377
+  },
+  "val_stats": {
+    "examples": 98,
+    "skipped_too_long": 0,
+    "tokens": 393017,
+    "target_tokens": 27115
+  },
+  "total_steps": 144,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4"
+}
