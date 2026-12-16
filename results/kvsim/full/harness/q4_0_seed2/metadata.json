@@ -1,0 +1,74 @@
+{
+  "started": "2026-12-15T20:06:55+0000",
+  "argv": [
+    "/tmp/repo/harness/run.py",
+    "--bfcl-root",
+    "/tmp/repo/third_party/gorilla/berkeley-function-call-leaderboard",
+    "--ids",
+    "a1_long_context_1,a1_long_context_4,a1_long_context_6",
+    "--extra-tasks",
+    "data/long_tasks.jsonl",
+    "--thinking",
+    "on",
+    "--seed",
+    "2",
+    "--server-url",
+    "http://127.0.0.1:8301",
+    "--cache-prompt",
+    "--out",
+    "/kaggle/working/kvsim_out/full/harness/q4_0_seed2"
+  ],
+  "config": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "max_tokens": 4096,
+    "seed": 2,
+    "thinking": true,
+    "cache_prompt": true,
+    "system_prompt": "none",
+    "max_turns": null,
+    "output_filter": null
+  },
+  "classes": [
+    "TradingBot",
+    "MessageAPI"
+  ],
+  "n_tools": 30,
+  "task_ids": [
+    "a1_long_context_1",
+    "a1_long_context_4",
+    "a1_long_context_6"
+  ],
+  "harness_commit": "2b777bae48146c4c92da3eb008ab49a2654b54a9",
+  "bfcl_commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+  "host": "fa1f82d96144",
+  "python": "3.13.16",
+  "server_props": {
+    "engine": "kvsim (transformers weights, own attention)",
+    "model": "Qwen/Qwen3-1.7B",
+    "n_ctx": 32768,
+    "kv_method": "q4_0",
+    "kv_label": "llama.cpp q4_0 / q4_0",
+    "kv_residual": 0,
+    "dtype": "torch.float16",
+    "default_generation_settings": {
+      "n_ctx": 32768
+    }
+  },
+  "cold_start_server_ready_s": null,
+  "long_context_lists": {
+    "MA_5_EXTENSION": 500,
+    "MA_20_EXTENSION": 500,
+    "WATCH_LIST_EXTENSION": 500,
+    "TRANSACTION_HISTORY_EXTENSION": 100,
+    "a1_list_cap": 500,
+    "a1_list_caps": {
+      "MA_5_EXTENSION": 500,
+      "MA_20_EXTENSION": 500,
+      "WATCH_LIST_EXTENSION": 500,
+      "TRANSACTION_HISTORY_EXTENSION": 100
+    }
+  }
+}

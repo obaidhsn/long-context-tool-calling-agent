@@ -1,0 +1,10 @@
+
+===== start 18:30:47 method kivi2
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:02<10:53,  2.11s/it]Loading weights:  44%|████▎     | 136/311 [00:02<00:02, 85.73it/s]Loading weights:  68%|██████▊   | 211/311 [00:02<00:00, 101.66it/s]Loading weights:  83%|████████▎ | 258/311 [00:03<00:00, 101.70it/s]Loading weights:  94%|█████████▎| 291/311 [00:03<00:00, 106.99it/s]Loading weights: 100%|██████████| 311/311 [00:03<00:00, 87.02it/s] 
+model loaded in 10 s, KV buffers 3.50 GiB for 32768 tokens
+kvsim server ready on port 8302, method kivi2
+[18:31:34] request 1: status 200, prompt 3117 (new 3117, cached 0), generated 271 in 10 s
+[18:31:36] request 2: status 200, prompt 4731 (new 1627, cached 3104), generated 30 in 1 s
+[18:31:47] request 3: status 200, prompt 6345 (new 1614, cached 4731), generated 272 in 11 s

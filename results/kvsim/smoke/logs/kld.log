@@ -1,0 +1,12 @@
+
+$ /usr/bin/python3 -m kvsim.kld --model Qwen/Qwen3-1.7B --text /tmp/repo/quant/artifacts/eval_traces.txt --out /kaggle/working/kvsim_out/smoke/kld.json --dtype float16 --windows 1 --window 2048 --methods q8_0 q4_0 kivi2 --batch 3
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:01<10:13,  1.98s/it]Loading weights:  44%|████▎     | 136/311 [00:02<00:01, 90.93it/s]Loading weights:  68%|██████▊   | 210/311 [00:02<00:00, 103.08it/s]Loading weights:  82%|████████▏ | 256/311 [00:03<00:00, 108.16it/s]Loading weights:  93%|█████████▎| 289/311 [00:03<00:00, 106.52it/s]Loading weights: 100%|██████████| 311/311 [00:03<00:00, 87.38it/s] 
+model loaded in 10 s
+67739 tokens in /tmp/repo/quant/artifacts/eval_traces.txt
+check against transformers: {"tokens": 512, "kld_mean": 1.7140766431111842e-05, "kld_max": 0.0033763733226805925, "top1_agree": 1.0, "decode_kld_mean": 2.0105804651393555e-05, "reference_nonfinite_rows": 0, "finite": true, "passed": true}
+[18:31:25] methods q8_0, q4_0, kivi2: window 1/1 done
+q8_0       KLD 0.0072  top-1 98.73%
+q4_0       KLD 0.5099  top-1 90.72%
+kivi2      KLD 0.2063  top-1 93.55%

@@ -1,0 +1,87 @@
+
+===== start 18:30:47 method kivi2
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:02<10:53,  2.11s/it]Loading weights:  44%|████▎     | 136/311 [00:02<00:02, 85.73it/s]Loading weights:  68%|██████▊   | 211/311 [00:02<00:00, 101.66it/s]Loading weights:  83%|████████▎ | 258/311 [00:03<00:00, 101.70it/s]Loading weights:  94%|█████████▎| 291/311 [00:03<00:00, 106.99it/s]Loading weights: 100%|██████████| 311/311 [00:03<00:00, 87.02it/s] 
+model loaded in 10 s, KV buffers 3.50 GiB for 32768 tokens
+kvsim server ready on port 8302, method kivi2
+[18:31:34] request 1: status 200, prompt 3117 (new 3117, cached 0), generated 271 in 10 s
+[18:31:36] request 2: status 200, prompt 4731 (new 1627, cached 3104), generated 30 in 1 s
+[18:31:47] request 3: status 200, prompt 6345 (new 1614, cached 4731), generated 272 in 11 s
+[18:32:24] request 1: status 200, prompt 3117 (new 3117, cached 0), generated 216 in 7 s
+[18:32:49] request 2: status 200, prompt 4731 (new 1614, cached 3117), generated 694 in 25 s
+[18:32:56] request 3: status 200, prompt 5047 (new 316, cached 4731), generated 220 in 7 s
+[18:35:33] request 4: status 200, prompt 10086 (new 5039, cached 5047), generated 3730 in 155 s
+[18:35:47] request 5: status 200, prompt 13583 (new 3497, cached 10086), generated 271 in 12 s
+[18:35:58] request 6: status 200, prompt 15196 (new 1613, cached 13583), generated 209 in 10 s
+[18:36:26] request 7: status 200, prompt 15342 (new 146, cached 15196), generated 596 in 28 s
+[18:36:45] request 8: status 200, prompt 15486 (new 144, cached 15342), generated 414 in 19 s
+[18:36:54] request 9: status 200, prompt 3154 (new 69, cached 3085), generated 243 in 8 s
+[18:39:25] request 10: status 200, prompt 7170 (new 4016, cached 3154), generated 4096 in 150 s
+[18:39:37] request 11: status 200, prompt 11063 (new 3893, cached 7170), generated 237 in 9 s
+[18:43:01] request 12: status 200, prompt 15090 (new 4027, cached 11063), generated 4096 in 202 s
+[18:43:19] request 13: status 200, prompt 18785 (new 3695, cached 15090), generated 286 in 15 s
+[18:44:04] request 14: status 200, prompt 26764 (new 7979, cached 18785), generated 583 in 38 s
+[18:44:18] request 15: status 200, prompt 27018 (new 254, cached 26764), generated 212 in 14 s
+[18:45:14] request 16: status 200, prompt 28658 (new 1640, cached 27018), generated 802 in 54 s
+[18:45:33] request 17: status 200, prompt 29272 (new 614, cached 28658), generated 269 in 18 s
+[18:46:00] request 18: status 200, prompt 29369 (new 97, cached 29272), generated 395 in 27 s
+[18:46:05] request 19: status 200, prompt 3124 (new 39, cached 3085), generated 133 in 4 s
+[18:46:14] request 20: status 200, prompt 3197 (new 73, cached 3124), generated 266 in 9 s
+[18:46:20] request 21: status 200, prompt 3302 (new 105, cached 3197), generated 187 in 6 s
+[18:49:00] request 22: status 200, prompt 8341 (new 5039, cached 3302), generated 4096 in 158 s
+[18:49:09] request 23: status 200, prompt 11986 (new 3645, cached 8341), generated 185 in 8 s
+[18:49:41] request 24: status 200, prompt 13598 (new 1612, cached 11986), generated 701 in 31 s
+[18:49:53] request 25: status 200, prompt 13989 (new 391, cached 13598), generated 269 in 12 s
+[18:50:03] request 26: status 200, prompt 14046 (new 57, cached 13989), generated 216 in 10 s
+[18:50:09] request 1: status 200, prompt 3117 (new 3117, cached 0), generated 137 in 4 s
+[18:50:32] request 2: status 200, prompt 4731 (new 1614, cached 3117), generated 685 in 23 s
+[18:50:45] request 3: status 200, prompt 5184 (new 453, cached 4731), generated 377 in 13 s
+[18:53:37] request 4: status 200, prompt 10223 (new 5039, cached 5184), generated 4096 in 170 s
+[18:53:50] request 5: status 200, prompt 14042 (new 3819, cached 10223), generated 253 in 11 s
+[18:54:01] request 6: status 200, prompt 15655 (new 1613, cached 14042), generated 211 in 10 s
+[18:54:55] request 7: status 200, prompt 15804 (new 149, cached 15655), generated 1123 in 54 s
+[18:55:16] request 8: status 200, prompt 15948 (new 144, cached 15804), generated 431 in 20 s
+[18:55:25] request 9: status 200, prompt 3154 (new 69, cached 3085), generated 283 in 9 s
+[18:57:57] request 10: status 200, prompt 7170 (new 4016, cached 3154), generated 4096 in 150 s
+[18:58:07] request 11: status 200, prompt 11048 (new 3878, cached 7170), generated 192 in 8 s
+[19:01:31] request 12: status 200, prompt 15075 (new 4027, cached 11048), generated 4096 in 202 s
+[19:01:35] request 13: status 200, prompt 19031 (new 3956, cached 15075), generated 27 in 1 s
+[19:02:28] request 14: status 200, prompt 27010 (new 7979, cached 19031), generated 699 in 46 s
+[19:02:44] request 15: status 200, prompt 27342 (new 332, cached 27010), generated 230 in 15 s
+[19:03:32] request 16: status 200, prompt 28982 (new 1640, cached 27342), generated 680 in 47 s
+[19:03:58] request 17: status 200, prompt 29438 (new 456, cached 28982), generated 378 in 26 s
+[19:04:18] request 18: status 200, prompt 29535 (new 97, cached 29438), generated 282 in 19 s
+[19:04:24] request 19: status 200, prompt 3124 (new 39, cached 3085), generated 169 in 6 s
+[19:04:33] request 20: status 200, prompt 3197 (new 73, cached 3124), generated 281 in 9 s
+[19:04:41] request 21: status 200, prompt 3326 (new 129, cached 3197), generated 221 in 7 s
+[19:07:21] request 22: status 200, prompt 8365 (new 5039, cached 3326), generated 4096 in 158 s
+[19:07:30] request 23: status 200, prompt 11296 (new 2931, cached 8365), generated 192 in 8 s
+[19:07:58] request 24: status 200, prompt 12908 (new 1612, cached 11296), generated 641 in 28 s
+[19:08:09] request 25: status 200, prompt 13294 (new 386, cached 12908), generated 248 in 11 s
+[19:08:19] request 26: status 200, prompt 13351 (new 57, cached 13294), generated 211 in 9 s
+[19:08:28] request 1: status 200, prompt 3117 (new 3117, cached 0), generated 233 in 8 s
+[19:08:34] request 2: status 200, prompt 3200 (new 96, cached 3104), generated 191 in 7 s
+[19:08:42] request 3: status 200, prompt 3291 (new 91, cached 3200), generated 220 in 7 s
+[19:09:17] request 4: status 200, prompt 8330 (new 5066, cached 3264), generated 911 in 33 s
+[19:09:27] request 5: status 200, prompt 8870 (new 550, cached 8320), generated 265 in 10 s
+[19:09:45] request 6: status 200, prompt 8953 (new 89, cached 8864), generated 490 in 18 s
+[19:10:25] request 7: status 200, prompt 9149 (new 221, cached 8928), generated 1054 in 40 s
+[19:10:39] request 8: status 200, prompt 9297 (new 177, cached 9120), generated 375 in 14 s
+[19:10:48] request 9: status 200, prompt 3154 (new 82, cached 3072), generated 262 in 9 s
+[19:13:22] request 10: status 200, prompt 7170 (new 4034, cached 3136), generated 4096 in 152 s
+[19:13:30] request 11: status 200, prompt 10835 (new 3667, cached 7168), generated 167 in 7 s
+[19:16:54] request 12: status 200, prompt 14862 (new 4046, cached 10816), generated 4096 in 201 s
+[19:16:59] request 13: status 200, prompt 14883 (new 35, cached 14848), generated 106 in 5 s
+[19:21:18] request 14: status 200, prompt 22862 (new 7979, cached 14883), generated 4096 in 253 s
+[19:21:34] request 15: status 200, prompt 26717 (new 3869, cached 22848), generated 204 in 13 s
+[19:22:10] request 16: status 200, prompt 28357 (new 1669, cached 26688), generated 498 in 34 s
+[19:22:30] request 17: status 200, prompt 28700 (new 348, cached 28352), generated 285 in 19 s
+[19:23:00] request 18: status 200, prompt 28797 (new 125, cached 28672), generated 443 in 30 s
+[19:23:05] request 19: status 200, prompt 3124 (new 52, cached 3072), generated 154 in 5 s
+[19:23:17] request 20: status 200, prompt 3197 (new 93, cached 3104), generated 362 in 12 s
+[19:23:24] request 21: status 200, prompt 3332 (new 164, cached 3168), generated 186 in 6 s
+[19:25:07] request 22: status 200, prompt 8371 (new 5043, cached 3328), generated 2671 in 101 s
+[19:25:23] request 23: status 200, prompt 10748 (new 2396, cached 8352), generated 376 in 15 s
+[19:25:39] request 24: status 200, prompt 10887 (new 167, cached 10720), generated 385 in 15 s
+[19:25:47] request 25: status 200, prompt 10944 (new 64, cached 10880), generated 201 in 8 s
