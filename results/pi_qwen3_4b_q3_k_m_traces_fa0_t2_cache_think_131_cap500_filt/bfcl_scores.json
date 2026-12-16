@@ -1,0 +1,20 @@
+{
+  "num_sessions": 1,
+  "teacher_forcing": false,
+  "official_session_success_rate": 0.0,
+  "harness_session_success_rate": 0.0,
+  "official_per_turn_accuracy": 0.7143,
+  "harness_per_turn_accuracy": 0.7143,
+  "sessions_in_agreement": 1,
+  "disagreements": [],
+  "tool_calls": {
+    "expected": 7,
+    "made": 7,
+    "matched": 5,
+    "wrong_args": 2,
+    "missed": 0,
+    "extra": 0,
+    "call_recall": 0.7143,
+    "call_precision": 0.7143
+  }
+}

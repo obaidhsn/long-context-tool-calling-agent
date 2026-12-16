@@ -1,0 +1,28 @@
+2026-12-15 19:41:21,688 INFO    harness | logging_ready level=INFO file_enabled=True
+2026-12-15 19:41:21,697 INFO    harness.bfcl_env | bfcl_tasks_loaded count=200
+2026-12-15 19:41:21,734 INFO    harness.pi_monitor | monitor_start on_pi=True pid=7037 period=1.0
+2026-12-15 19:41:21,734 INFO    harness.runner | session_start task=multi_turn_long_context_104 turns=2 cache=True
+2026-12-15 19:41:21,741 INFO    harness.runner | turn_start task=multi_turn_long_context_104 turn=1/2
+2026-12-15 19:41:21,741 INFO    harness.runner | request_start task=multi_turn_long_context_104 turn=0 step=0 messages=1
+2026-12-15 19:49:28,718 INFO    harness.runner | request_finish task=multi_turn_long_context_104 turn=0 step=0 wall_ms=486977.0 prompt=3182 cached=0 prefill_ms=348942.753 decode_ms=138014.591 tool_calls=1
+2026-12-15 19:49:28,718 INFO    harness.runner | tool_start task=multi_turn_long_context_104 turn=0 step=0 name=get_symbol_by_name valid=True
+2026-12-15 19:49:28,718 INFO    harness.runner | tool_finish task=multi_turn_long_context_104 turn=0 step=0 name=get_symbol_by_name elapsed_ms=0.0 result_chars=18 shown_chars=18
+2026-12-15 19:49:28,719 INFO    harness.runner | request_start task=multi_turn_long_context_104 turn=0 step=1 messages=3
+2026-12-15 19:50:35,413 INFO    harness.runner | request_finish task=multi_turn_long_context_104 turn=0 step=1 wall_ms=66694.4 prompt=3226 cached=3182 prefill_ms=5516.394 decode_ms=61158.029 tool_calls=1
+2026-12-15 19:50:35,414 INFO    harness.runner | tool_start task=multi_turn_long_context_104 turn=0 step=1 name=get_stock_info valid=True
+2026-12-15 19:50:35,414 INFO    harness.runner | tool_finish task=multi_turn_long_context_104 turn=0 step=1 name=get_stock_info elapsed_ms=0.4 result_chars=7984 shown_chars=463
+2026-12-15 19:50:35,414 INFO    harness.runner | request_start task=multi_turn_long_context_104 turn=0 step=2 messages=5
+2026-12-15 19:56:45,453 INFO    harness.runner | request_finish task=multi_turn_long_context_104 turn=0 step=2 wall_ms=370038.2 prompt=3639 cached=3226 prefill_ms=53615.271 decode_ms=316401.449 tool_calls=0
+2026-12-15 19:56:45,454 INFO    harness.runner | turn_finish task=multi_turn_long_context_104 turn=0 passed=True reason=None wall_ms=923712.7
+2026-12-15 19:56:45,454 INFO    harness.runner | turn_start task=multi_turn_long_context_104 turn=2/2
+2026-12-15 19:56:45,454 INFO    harness.runner | request_start task=multi_turn_long_context_104 turn=1 step=0 messages=7
+2026-12-15 19:59:52,535 INFO    harness.runner | request_finish task=multi_turn_long_context_104 turn=1 step=0 wall_ms=187081.3 prompt=4132 cached=3639 prefill_ms=66183.241 decode_ms=120875.661 tool_calls=1
+2026-12-15 19:59:52,535 INFO    harness.runner | tool_start task=multi_turn_long_context_104 turn=1 step=0 name=add_to_watchlist valid=True
+2026-12-15 19:59:52,536 INFO    harness.runner | tool_finish task=multi_turn_long_context_104 turn=1 step=0 name=add_to_watchlist elapsed_ms=0.0 result_chars=31 shown_chars=31
+2026-12-15 19:59:52,536 INFO    harness.runner | request_start task=multi_turn_long_context_104 turn=1 step=1 messages=9
+2026-12-15 20:01:52,959 INFO    harness.runner | request_finish task=multi_turn_long_context_104 turn=1 step=1 wall_ms=120422.7 prompt=4179 cached=4132 prefill_ms=6466.228 decode_ms=113932.709 tool_calls=0
+2026-12-15 20:01:52,959 INFO    harness.runner | turn_finish task=multi_turn_long_context_104 turn=1 passed=False reason=execution_response_mismatch wall_ms=307505.4
+2026-12-15 20:01:52,960 INFO    harness.runner | session_finish task=multi_turn_long_context_104 success=False requests=5 wall_ms=1231218.7
+2026-12-15 20:01:52,961 INFO    harness.pi_monitor | monitor_stop samples=1195
+2026-12-15 20:01:52,966 INFO    harness.official_score | score_finish task=multi_turn_long_context_104 official=False turns_passed=1/2 calls_matched=2/3 wrong_args=0 missed=1 extra=1 harness=False agree=True
+2026-12-15 20:01:52,967 INFO    harness.official_score | bfcl_scores sessions=1 session_success=0.0 per_turn_accuracy=0.5 calls_matched=2/3 wrong_args=0 missed=1 extra=1 call_recall=0.6667 call_precision=0.6667 disagreements=0

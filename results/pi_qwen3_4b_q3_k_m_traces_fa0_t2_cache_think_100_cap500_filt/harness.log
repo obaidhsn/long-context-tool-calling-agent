@@ -1,0 +1,28 @@
+2026-12-15 19:19:19,298 INFO    harness | logging_ready level=INFO file_enabled=True
+2026-12-15 19:19:19,312 INFO    harness.bfcl_env | bfcl_tasks_loaded count=200
+2026-12-15 19:19:19,363 INFO    harness.pi_monitor | monitor_start on_pi=True pid=1592 period=1.0
+2026-12-15 19:19:19,363 INFO    harness.runner | session_start task=multi_turn_long_context_100 turns=2 cache=True
+2026-12-15 19:19:19,371 INFO    harness.runner | turn_start task=multi_turn_long_context_100 turn=1/2
+2026-12-15 19:19:19,371 INFO    harness.runner | request_start task=multi_turn_long_context_100 turn=0 step=0 messages=1
+2026-12-15 19:25:47,090 INFO    harness.runner | request_finish task=multi_turn_long_context_100 turn=0 step=0 wall_ms=387718.5 prompt=3134 cached=0 prefill_ms=343321.133 decode_ms=44377.394 tool_calls=1
+2026-12-15 19:25:47,090 INFO    harness.runner | tool_start task=multi_turn_long_context_100 turn=0 step=0 name=get_stock_info valid=True
+2026-12-15 19:25:47,091 INFO    harness.runner | tool_finish task=multi_turn_long_context_100 turn=0 step=0 name=get_stock_info elapsed_ms=0.4 result_chars=7983 shown_chars=462
+2026-12-15 19:25:47,091 INFO    harness.runner | request_start task=multi_turn_long_context_100 turn=0 step=1 messages=3
+2026-12-15 19:28:26,167 INFO    harness.runner | request_finish task=multi_turn_long_context_100 turn=0 step=1 wall_ms=159075.3 prompt=3547 cached=3134 prefill_ms=52609.244 decode_ms=106446.299 tool_calls=0
+2026-12-15 19:28:26,168 INFO    harness.runner | turn_finish task=multi_turn_long_context_100 turn=0 passed=True reason=None wall_ms=546796.3
+2026-12-15 19:28:26,168 INFO    harness.runner | turn_start task=multi_turn_long_context_100 turn=2/2
+2026-12-15 19:28:26,168 INFO    harness.runner | request_start task=multi_turn_long_context_100 turn=1 step=0 messages=5
+2026-12-15 19:34:36,550 INFO    harness.runner | request_finish task=multi_turn_long_context_100 turn=1 step=0 wall_ms=370381.9 prompt=3702 cached=3547 prefill_ms=20128.148 decode_ms=350232.661 tool_calls=1
+2026-12-15 19:34:36,550 INFO    harness.runner | tool_start task=multi_turn_long_context_100 turn=1 step=0 name=trading_login valid=True
+2026-12-15 19:34:36,550 INFO    harness.runner | tool_finish task=multi_turn_long_context_100 turn=1 step=0 name=trading_login elapsed_ms=0.0 result_chars=31 shown_chars=31
+2026-12-15 19:34:36,550 INFO    harness.runner | request_start task=multi_turn_long_context_100 turn=1 step=1 messages=7
+2026-12-15 19:38:53,504 INFO    harness.runner | request_finish task=multi_turn_long_context_100 turn=1 step=1 wall_ms=256952.8 prompt=3754 cached=3702 prefill_ms=6789.608 decode_ms=250141.11 tool_calls=1
+2026-12-15 19:38:53,504 INFO    harness.runner | tool_start task=multi_turn_long_context_100 turn=1 step=1 name=fund_account valid=True
+2026-12-15 19:38:53,504 INFO    harness.runner | tool_finish task=multi_turn_long_context_100 turn=1 step=1 name=fund_account elapsed_ms=0.1 result_chars=65 shown_chars=65
+2026-12-15 19:38:53,504 INFO    harness.runner | request_start task=multi_turn_long_context_100 turn=1 step=2 messages=9
+2026-12-15 19:41:08,467 INFO    harness.runner | request_finish task=multi_turn_long_context_100 turn=1 step=2 wall_ms=134963.0 prompt=3812 cached=3754 prefill_ms=7592.053 decode_ms=127347.729 tool_calls=0
+2026-12-15 19:41:08,468 INFO    harness.runner | turn_finish task=multi_turn_long_context_100 turn=1 passed=True reason=None wall_ms=762299.9
+2026-12-15 19:41:08,469 INFO    harness.runner | session_finish task=multi_turn_long_context_100 success=True requests=5 wall_ms=1309096.6
+2026-12-15 19:41:08,469 INFO    harness.pi_monitor | monitor_stop samples=1271
+2026-12-15 19:41:08,476 INFO    harness.official_score | score_finish task=multi_turn_long_context_100 official=True turns_passed=2/2 calls_matched=2/2 wrong_args=0 missed=0 extra=1 harness=True agree=True
+2026-12-15 19:41:08,476 INFO    harness.official_score | bfcl_scores sessions=1 session_success=1.0 per_turn_accuracy=1.0 calls_matched=2/2 wrong_args=0 missed=0 extra=1 call_recall=1.0 call_precision=0.6667 disagreements=0
