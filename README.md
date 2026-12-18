@@ -1,23 +1,22 @@
 # long-context-tool-calling-agent
 
+A1: a long-context tool-calling agent on a Raspberry Pi 5 (8 GB), from a BF16 Qwen3-1.7B baseline to a
+quantized, cached and filtered Qwen3-4B. The results are in [Final status](#final-status-16-dec-2026) and
+[docs/lineage.md](docs/lineage.md). The sections after that are the setup record (Pi, network, llama.cpp,
+baseline) and the command reference.
 
+## Current status
 
-
-# A1 Pi 5 setup and baseline
-
-
-## Current Status
-
-The Pi is set up and reachable from anywhere, llama.cpp is built, and the Qwen3-1.7B BF16 baseline model is ready. The first baseline benchmark took above 2 hours. The blocker: BF16 runs at about 1.4 tokens/s, too slow to run full agent sessions on the Pi.
-
-| Item | State |
-| --- | --- |
-| Pi 5 (8 GB), Raspberry Pi OS 64-bit (Trixie) | Working; desktop turned off for measurements |
-| Access | SSH over home WiFi, phone hotspot or Tailscale (works from uni) |
-| llama.cpp | Built from fork, which is default Release build |
-| Baseline model | `Qwen/Qwen3-1.7B` converted to BF16 GGUF, 3.78 GiB |
-| Task 3 items 1–3 | Running via `scripts/baseline_bench.sh`; throughput at 0/2k/8k, memory and bandwidth measured Nov 6 |
-| Task 3 items 4–5 | Not started:  need the harness and BFCL tasks |
+| Task | State | Where |
+| --- | --- | --- |
+| 1–2: tool subset, long tasks, splits | Done | `splits/`, `docs/long_tasks.md`, `docs/long_task_split.md` |
+| 3: baseline (speed, memory, bandwidth, accuracy) | Done; failure-cascade write-up still missing (see Next steps) | this README, `results/baseline_*`, `results/gpu_bf16_*` |
+| 4: llama.cpp settings, prompt caching, template check | Done | `docs/lineage.md`, `scripts/check_cache_prefix.py` |
+| 5: weight and KV-cache quantization, model size | Done (Q4_K_M + traces imatrix, 4B; Q3 and KIVI tried) | `quant/README.md`, `kvsim/README.md`, `results/kvsim/` |
+| 6: compression beyond quantization | Tried, nothing kept: depth pruning, LoRA, rotation | `docs/lineage.md`; rotation: `docs/task6_outlier_suppression.md` (branch `feature/task6-outlier-suppression`, not merged) |
+| 7: tool-output filter | Done, in the final stack | `docs/task7_tool_output_filter.md` |
+| 8: live demo on the Pi | Done (3/3 turns) | `docs/task8_demo.md`, `docs/pi_final_checks.md`, `results/demo/` |
+| Lineage table and Pareto plots | Done | `docs/lineage.md`, `docs/figures/` |
 
 ## Pi hardware and OS setup
 
@@ -124,7 +123,7 @@ sha256sum ~/models/qwen3-1.7b-bf16.gguf > ~/baseline_model_sha.txt
 - Keep `~/models/Qwen3-1.7B` (the original weights): pruning or LoRA in Task 6 needs it.
 - Why not 4B: Qwen3-4B in BF16 needs about 7.5 GiB for its weights, plus 2.25 GiB of KV cache at 16k tokens, which is more than 8 GB of RAM. 4B and 8B at low precision belong in the Task 5 size experiment.
 
-## Baseline measurements so far
+## Baseline measurements 
 
 The BF16 baseline runs at 1.40 tokens/s for prefill and 1.11 tokens/s for decode. At that speed, reading one 16k-token context takes about 3.25 hours. Measurements run through `scripts/baseline_bench.sh` in our repo (`long-context-tool-calling-agent`), so every later configuration is measured the same way.
 
@@ -180,19 +179,27 @@ the demo uses 8k (same speed, about 1.1 GB less memory; 4B sessions peak at 6,76
 Tried and not adopted (each in `docs/lineage.md`):
 - Q3_K_M on 4B: smaller, but slower on the Pi and less accurate (Pi, 15 tasks).
 - Task 6 depth pruning: even 2 of 36 layers costs about 8 points (Kaggle sweep); light repair pending.
+- Task 6 rotation (QuaRot-style Hadamard rotation folded into the weights, 1.7B Q4_K_M; branch `feature/task6-outlier-suppression`, not merged): removes
+  the activation outliers (q/k/v/gate/up input kurtosis 115–129 → 2.8), but after quantization the KL divergence
+  to F16 is worse than plain Q4_K_M with the traces imatrix (0.032 vs 0.016 on traces, 0.137 vs 0.060 on wiki),
+  so no harness run was made. `results/outlier/SUMMARY.md` on that branch.
 - KIVI KV-cache quantization (simulated, PR #44): 68% less KV memory than FP16, but no llama.cpp kernels and lower long-task accuracy.
 - LoRA on the model's own answers: no gain beyond seed spread (PR #46).
 - 1.7B Q4_K_M + imatrix + filter (the setup before 4B): 60.5% ± 2.3%, 3.2 h for 18 tasks on the Pi (`results/final_config_pi.md`).
+
+Caveats:
+- The L8 and L9 Pi runs touched a throttle flag in all 4 lineage sessions (max 83.4 °C and 85.6 °C), so their Pi
+  times are slightly pessimistic.
+- Cold start of the final stack (server launch to first call, demo task, page cache not dropped): 289 s at 8k
+  context, 317 s at 16k (`cold_time_to_first_call_ms` in `results/pi_mem_c8k` and `results/pi_mem_default`).
+  It is not in the lineage table, which shows warm time to first call.
 
 ## Context management (Task 7)
 
 The `--filter-outputs` flag shortens long tool outputs before the model sees them; scoring still uses the raw output. Design, safety check and run commands: [docs/task7_tool_output_filter.md](docs/task7_tool_output_filter.md).
 
-## Next steps
 
-The next step is to finish Task 3 items 1–3, then build the harness, which items 4–5 and every later task depend on. The Nov 29 milestone needs the tool subset, the long tasks, a working harness and the characterised baseline.
-
-**Picking this up as a teammate:**
+**Initial Steps:**
 
 1. `ssh edge_maria@edge-9`, then `cd ~/long-context-tool-calling-agent && git pull`.
 2. Before any measurement: `vcgencmd get_throttled` should be `0x0`, nothing else heavy should be running (`pgrep -af llama`), and the desktop should be off.
